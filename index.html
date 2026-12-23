@@ -1,0 +1,701 @@
+<title>The Longevity Kitchen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Sales landing page for The Longevity Kitchen, a two-volume cookbook of 600 sugar-free, gluten-free recipes sold as ebooks — each volume $13.99, or both for $20. A top bar carries a buy CTA and an 11-language switcher that translates the whole page (English, Spanish, German, French, Italian, Japanese, Chinese, Russian, Norwegian, Swedish, Danish). Visitors compare pricing tiers, browse sample dishes and buy on Gumroad. Dark navy and green editorial design. Also known as La Cocina de la Longevidad.">
+<style>
+/* Layout: editorial — sticky top bar (CTA + language switcher), dark food-photo hero, warm paper body, green/gold accents */
+:root{
+  --navy:#0b1a2c; --navy-2:#13283f; --paper:#FBF8F1; --card:#ffffff;
+  --ink:#1d2733; --muted:#5a6a78; --line:#e7e1d4;
+  --green:#1FA97A; --green-deep:#137a58; --green-soft:#E7F5EE; --gold:#C2993F;
+  --hero-ink:#ffffff; --hero-dim:#cfe6dc;
+  --fs-display:clamp(2.3rem,6.4vw,4.3rem);
+  --f-head:"Fraunces",Georgia,"Times New Roman",serif;
+  --f-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0e1720; --card:#15222e; --ink:#eef3f7; --muted:#9fb0bd; --line:#26333f;
+  --green-soft:#12302563; --hero-ink:#ffffff; --hero-dim:#cfe6dc; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#0e1720; --card:#15222e; --ink:#eef3f7; --muted:#9fb0bd; --line:#26333f;
+  --green-soft:#12302563; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--f-head);font-weight:600;text-wrap:balance;line-height:1.08;margin:0}
+a{color:inherit}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--green-deep)}
+.btn{display:inline-flex;align-items:center;gap:.5em;background:var(--green);color:#fff;font-weight:700;
+  font-size:1.02rem;border:none;border-radius:999px;padding:.85em 1.6em;text-decoration:none;cursor:pointer;white-space:nowrap;
+  box-shadow:0 10px 24px -8px rgba(19,122,88,.6);transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(19,122,88,.7)}
+.btn.gold{background:var(--gold);box-shadow:0 10px 24px -8px rgba(194,153,63,.55)}
+.btn.ghost{background:transparent;color:var(--hero-ink);border:1.5px solid rgba(255,255,255,.5);box-shadow:none}
+.price-tag{font-family:var(--f-head);font-weight:600}
+
+/* ---------- TOP BAR ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(11,26,44,.92);backdrop-filter:saturate(140%) blur(8px);
+  color:#fff;border-bottom:1px solid rgba(255,255,255,.08);padding-top:env(safe-area-inset-top,0px)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding-block:.6rem}
+.tb-brand{font-family:var(--f-head);font-weight:600;font-size:1.02rem;color:#fff;text-decoration:none;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tb-brand b{color:#7fe3bf;font-weight:600}
+.tb-right{display:flex;align-items:center;gap:.6rem;flex:none}
+.tb-cta{padding:.55em 1.1em;font-size:.92rem}
+/* language picker */
+.langpick{position:relative}
+.langpick>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;
+  padding:.4rem .7rem;font-size:.9rem;color:#fff;user-select:none}
+.langpick>summary::-webkit-details-marker{display:none}
+.langpick .cur-flag{font-size:1.2rem;line-height:1}
+.langpick .cur-name{font-weight:600}
+.langpick .chev{opacity:.7;font-size:.8rem}
+.langmenu{position:absolute;right:0;top:calc(100% + .5rem);background:var(--card);color:var(--ink);
+  border:1px solid var(--line);border-radius:12px;padding:.4rem;min-width:200px;display:grid;gap:.1rem;
+  box-shadow:0 24px 48px -18px rgba(0,0,0,.4);z-index:60}
+.langmenu button{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:none;border:none;
+  cursor:pointer;padding:.55rem .6rem;border-radius:8px;font:inherit;font-size:.95rem;color:var(--ink)}
+.langmenu button .f{font-size:1.25rem;line-height:1;flex:none}
+.langmenu button:hover{background:var(--green-soft)}
+.langmenu button[aria-current="true"]{background:var(--green-soft);font-weight:700}
+.langmenu button[aria-current="true"]::after{content:"✓";margin-left:auto;color:var(--green-deep);font-weight:800}
+@media (max-width:560px){.tb-brand{font-size:.9rem}.langpick .cur-name{display:none}.tb-cta{padding:.5em .9em;font-size:.86rem}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;background:var(--navy);color:var(--hero-ink);overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.hero-scrim{position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 80% 10%,rgba(31,169,122,.28),transparent 55%),
+  linear-gradient(180deg,rgba(8,16,26,.82),rgba(8,16,26,.6) 45%,rgba(8,16,26,.9))}
+.hero .wrap{position:relative;padding-top:clamp(2.6rem,7vw,4.5rem);
+  padding-bottom:clamp(3rem,8vw,5rem);display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.hero-copy h1{font-size:var(--fs-display);color:#fff;letter-spacing:-.01em}
+.hero-copy h1 .em{color:#7fe3bf;font-style:italic}
+.hero-sub{font-size:clamp(1.05rem,2.3vw,1.3rem);color:var(--hero-dim);margin:1.1rem 0 1.7rem;max-width:36ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin-top:1.6rem;font-size:.84rem;color:var(--hero-dim)}
+.badges span{display:inline-flex;align-items:center;gap:.4em}
+.badges b{color:#fff;font-weight:600}
+.badges span::before{content:"";width:6px;height:6px;border-radius:50%;background:#7fe3bf;flex:none}
+.hero-note{margin-top:1.1rem;font-size:.95rem;color:var(--hero-dim)}
+.hero-note a{color:#7fe3bf;font-weight:700;text-decoration:none}
+.hero-note a:hover{text-decoration:underline}
+.hero-book{justify-self:center;max-width:330px;width:100%;position:relative}
+.hero-book img{width:100%;border-radius:10px;box-shadow:0 30px 60px -18px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06)}
+.hero-book .ribbon{position:absolute;top:14px;left:-10px;background:var(--gold);color:#2a2008;font-weight:800;
+  font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;padding:.4em .9em;border-radius:4px;
+  box-shadow:0 8px 18px -6px rgba(0,0,0,.5)}
+
+/* ---------- TRUST STRIP ---------- */
+.trust{background:var(--navy-2);color:#dce8ef}
+.trust .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem 2.4rem;padding-block:1.1rem;
+  font-size:.9rem;text-align:center}
+.trust b{color:#fff}
+
+/* ---------- SECTIONS ---------- */
+section .wrap{padding-block:clamp(3.2rem,7vw,5.5rem)}
+.section-head{max-width:60ch;margin-bottom:2.2rem}
+.section-head h2{font-size:clamp(1.8rem,4vw,2.7rem);margin-top:.5rem}
+.section-head p{color:var(--muted);font-size:1.08rem;margin:.8rem 0 0}
+.lead-rule{width:52px;height:3px;background:var(--gold);border-radius:3px;margin-bottom:1.1rem}
+
+/* value cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem 1.4rem}
+.card .ico{width:40px;height:40px;border-radius:10px;background:var(--green-soft);color:var(--green-deep);
+  display:grid;place-items:center;margin-bottom:.9rem;font-size:1.2rem}
+.card h3{font-size:1.2rem}
+.card p{color:var(--muted);margin:.5rem 0 0;font-size:.98rem}
+
+/* gallery */
+.gallery{margin-top:1.5rem;position:relative}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,30%);gap:1rem;overflow-x:auto;
+  scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-width:thin}
+.shot{scroll-snap-align:start;min-width:0}
+.shot img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:12px;border:1px solid var(--line)}
+.shot span{display:block;margin-top:.55rem;font-size:.86rem;color:var(--muted)}
+.rail-nav{display:flex;gap:.5rem;margin-top:.3rem}
+.rail-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font-size:1.1rem;cursor:pointer}
+.rail-nav button:hover{border-color:var(--green)}
+
+/* what's inside — list */
+.inside{display:grid;grid-template-columns:1.1fr 1fr;gap:2.4rem;align-items:center}
+.menu-list{columns:2;column-gap:1.6rem;margin:0;padding:0;list-style:none}
+.menu-list li{break-inside:avoid;padding:.5rem 0 .5rem 1.6rem;position:relative;border-bottom:1px dotted var(--line);
+  font-size:.98rem}
+.menu-list li::before{content:"";position:absolute;left:0;top:.95em;width:7px;height:7px;border-radius:50%;background:var(--green)}
+.menu-list li b{display:block;font-family:var(--f-head);font-size:1.02rem}
+.menu-list li small{color:var(--muted)}
+.inside-photo img{border-radius:16px;border:1px solid var(--line);box-shadow:0 24px 44px -24px rgba(0,0,0,.35)}
+
+/* delivery steps */
+.band{background:var(--navy);color:#eaf2f7}
+.band .wrap{padding-block:clamp(3rem,6vw,4.5rem)}
+.band .section-head h2{color:#fff}
+.band .section-head p{color:var(--hero-dim)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.8rem}
+.step{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:1.5rem}
+.step .n{font-family:var(--f-head);font-size:1.6rem;color:#7fe3bf}
+.step h3{color:#fff;font-size:1.18rem;margin:.4rem 0 .4rem}
+.step p{color:var(--hero-dim);font-size:.96rem;margin:0}
+
+/* pricing tiers */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2rem;align-items:stretch}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.6rem 1.4rem;
+  display:flex;flex-direction:column;position:relative}
+.tier h3{font-size:1.25rem}
+.tier .t-sub{color:var(--muted);font-size:.92rem;margin:.25rem 0 0}
+.tier .t-price{font-family:var(--f-head);font-weight:600;font-size:2.1rem;margin:.7rem 0 .1rem;
+  display:flex;align-items:baseline;gap:.5rem}
+.tier .t-price s{font-family:var(--f-body);font-size:1rem;font-weight:400;color:var(--muted)}
+.tier .save{color:var(--green-deep);font-weight:700;font-size:.9rem}
+.tier ul{list-style:none;margin:1rem 0 1.4rem;padding:0;display:grid;gap:.55rem;font-size:.95rem}
+.tier ul li{padding-left:1.5rem;position:relative}
+.tier ul li::before{content:"✓";position:absolute;left:0;color:var(--green-deep);font-weight:800}
+.tier .btn{width:100%;justify-content:center;margin-top:auto}
+.tier.feat{border-color:var(--green);box-shadow:0 22px 46px -22px rgba(19,122,88,.5);transform:translateY(-8px)}
+.tier.feat::before{content:attr(data-badge);position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:var(--gold);color:#2a2008;font-weight:800;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;
+  padding:.35em .9em;border-radius:999px;white-space:nowrap;box-shadow:0 8px 18px -6px rgba(0,0,0,.3)}
+
+/* language grid */
+.langs{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.6rem}
+.lang{display:flex;align-items:center;gap:.75rem;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;text-decoration:none;
+  transition:border-color .15s ease,transform .15s ease}
+.lang:hover{border-color:var(--green);transform:translateY(-2px)}
+.lang .flag{font-size:1.55rem;line-height:1;flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
+.lang .l-name{font-weight:600;font-size:.98rem;line-height:1.2;min-width:0}
+.lang .l-native{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
+.lang .l-go{color:var(--green-deep);font-weight:700;font-size:1.2rem;margin-left:auto;flex:none}
+
+/* faq */
+.faq{display:grid;gap:.7rem;margin-top:1.4rem;max-width:760px}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 1.2rem}
+details.q summary{list-style:none;cursor:pointer;font-weight:600;padding:1.05rem 0;display:flex;justify-content:space-between;
+  align-items:center;gap:1rem;font-size:1.02rem}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"+";color:var(--green-deep);font-size:1.3rem;font-weight:700}
+details.q[open] summary::after{content:"\2212"}
+details.q p{color:var(--muted);margin:0 0 1.1rem;font-size:.98rem}
+
+/* final cta */
+.final{text-align:center}
+.final .wrap{display:grid;place-items:center;gap:1.2rem}
+.final h2{font-size:clamp(2rem,5vw,3.2rem);max-width:18ch}
+.final p{color:var(--muted);max-width:52ch;margin:0}
+
+/* footer */
+footer{background:var(--navy);color:#9fb6c4}
+footer .wrap{padding-block:2.6rem;display:grid;gap:1rem}
+footer .brand{font-family:var(--f-head);color:#fff;font-size:1.2rem}
+footer .brand b{color:#7fe3bf;font-weight:600}
+footer small{font-size:.82rem;line-height:1.7;display:block;max-width:70ch}
+footer a{color:#bcd3df}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:2.2rem}
+  .hero-book{grid-row:1;max-width:240px}
+  .cards,.steps{grid-template-columns:1fr}
+  .inside{grid-template-columns:1fr}
+  .pricing{grid-template-columns:1fr}
+  .tier.feat{transform:none}
+  .langs{grid-template-columns:repeat(2,1fr)}
+  .menu-list{columns:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="tb-brand" href="#top">The Longevity <b>Kitchen</b></a>
+  <div class="tb-right">
+    <details class="langpick" id="langpick">
+      <summary><span class="cur-flag">🇬🇧</span><span class="cur-name">English</span><span class="chev">▾</span></summary>
+      <div class="langmenu" id="langmenu"></div>
+    </details>
+    <a class="btn tb-cta" data-buy="vol1" href="https://dpekarek.gumroad.com/l/longevity-kitchen" target="_blank" rel="noopener" data-i18n="nav_cta">Get the book</a>
+  </div>
+</div></header>
+
+<a id="top"></a>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <img class="hero-bg" src="img/dish_1.jpg" alt="">
+  <div class="hero-scrim"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" style="color:#7fe3bf" data-i18n="hero_eyebrow">TTS Clinical Academy</div>
+      <h1 style="margin-top:.7rem" data-i18n-html="hero_h1">Eat for longevity.<br><span class="em">300 recipes</span>, zero sugar, zero gluten.</h1>
+      <p class="hero-sub" data-i18n-html="hero_sub">Real food, made simple, for every day — with a photo for every single dish. Instant EPUB&nbsp;+&nbsp;PDF, in 11 languages.</p>
+      <div class="hero-cta">
+        <a class="btn gold" data-buy="vol1" href="https://dpekarek.gumroad.com/l/longevity-kitchen" target="_blank" rel="noopener" data-i18n="hero_cta1">Get the book — $13.99</a>
+        <a class="btn ghost" href="#pricing" data-i18n="hero_cta2">Compare the books</a>
+      </div>
+      <div class="badges">
+        <span><b>EPUB + PDF</b></span>
+        <span><b data-i18n="badge2">Instant download</b></span>
+        <span><b data-i18n="badge3">Any device</b></span>
+        <span><b data-i18n="badge4">Lifetime access</b></span>
+      </div>
+      <p class="hero-note" data-i18n-html="hero_note">Now in two volumes — <a href="#pricing">get both, 600 recipes, for $20 →</a></p>
+    </div>
+    <div class="hero-book">
+      <span class="ribbon" data-i18n="ribbon">300 recipes</span>
+      <img src="img/cover_en.jpg" alt="The Longevity Kitchen — cover">
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST ============ -->
+<div class="trust"><div class="wrap">
+  <span data-i18n-html="trust1"><b>600</b> recipes · 2 volumes</span>
+  <span data-i18n-html="trust2"><b>11</b> languages</span>
+  <span data-i18n-html="trust3">A <b>photo</b> for every dish</span>
+  <span data-i18n-html="trust4"><b>Keto-friendly</b> · net carbs listed</span>
+  <span data-i18n-html="trust5">Secure checkout via <b>Gumroad</b></span>
+</div></div>
+
+<!-- ============ VALUE ============ -->
+<section><div class="wrap">
+  <div class="section-head">
+    <div class="lead-rule"></div>
+    <div class="eyebrow" data-i18n="value_eyebrow">Why this book</div>
+    <h2 data-i18n="value_h2">Healthy food that you actually want to cook.</h2>
+    <p data-i18n="value_p">Most "healthy" cookbooks run out after a week of the same bowls. This is a full kitchen — breakfasts to desserts, every recipe free of added sugar and gluten, every one photographed so you know exactly what you're making.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="ico">◎</div>
+      <h3 data-i18n="card1_h3">Zero sugar, zero gluten</h3>
+      <p data-i18n="card1_p">Every recipe is built without added sugar or gluten from the ground up — not adapted, not "reduced." Sweetness comes from erythritol, stevia and monk fruit.</p>
+    </div>
+    <div class="card">
+      <div class="ico">⤵</div>
+      <h3 data-i18n="card2_h3">Net carbs on every page</h3>
+      <p data-i18n="card2_p">An approximate net-carb figure per serving on every recipe, so low-carb and keto eaters can plan at a glance. Metric units with a conversion chart.</p>
+    </div>
+    <div class="card">
+      <div class="ico">◳</div>
+      <h3 data-i18n="card3_h3">A photo for every dish</h3>
+      <p data-i18n="card3_p">All 300 recipes are photographed, so you cook with confidence instead of guessing. Clean, compact cards — ingredients and method side by side.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ GALLERY ============ -->
+<section style="padding-top:0"><div class="wrap">
+  <div class="section-head">
+    <div class="eyebrow" data-i18n="gallery_eyebrow">Inside the pages</div>
+    <h2 data-i18n="gallery_h2">Real dishes, real photography.</h2>
+  </div>
+  <div class="gallery">
+    <div class="rail" id="rail">
+      <figure class="shot"><img src="img/dish_0.jpg" alt=""><span data-i18n="cap1">Breakfasts &amp; snacks</span></figure>
+      <figure class="shot"><img src="img/dish_1.jpg" alt=""><span data-i18n="cap2">Fish &amp; seafood</span></figure>
+      <figure class="shot"><img src="img/dish_4.jpg" alt=""><span data-i18n="cap3">Poultry</span></figure>
+      <figure class="shot"><img src="img/dish_3.jpg" alt=""><span data-i18n="cap4">Soups &amp; stews</span></figure>
+      <figure class="shot"><img src="img/dish_5.jpg" alt=""><span data-i18n="cap5">Vegetables &amp; sides</span></figure>
+      <figure class="shot"><img src="img/dish_2.jpg" alt=""><span data-i18n="cap6">Sugar-free desserts</span></figure>
+    </div>
+    <div class="rail-nav">
+      <button type="button" aria-label="Previous" data-dir="-1">‹</button>
+      <button type="button" aria-label="Next" data-dir="1">›</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ WHAT'S INSIDE ============ -->
+<section style="padding-top:0"><div class="wrap">
+  <div class="inside">
+    <div>
+      <div class="eyebrow" data-i18n="inside_eyebrow">What's inside</div>
+      <h2 style="font-size:clamp(1.7rem,4vw,2.5rem);margin:.5rem 0 1.3rem" data-i18n="inside_h2">A full year of meals, organised by chapter.</h2>
+      <ul class="menu-list">
+        <li><b data-i18n="in1_b">Breakfasts &amp; snacks</b><small data-i18n="in1_s">Protein- and fiber-forward starts</small></li>
+        <li><b data-i18n="in2_b">Breads &amp; low-carb bases</b><small data-i18n="in2_s">Almond, coconut &amp; seed staples</small></li>
+        <li><b data-i18n="in3_b">Pizzas &amp; tortillas</b><small data-i18n="in3_s">Comfort, without the wheat</small></li>
+        <li><b data-i18n="in4_b">Eggs &amp; omelettes</b><small data-i18n="in4_s">Fast high-protein anchors</small></li>
+        <li><b data-i18n="in5_b">Poultry</b><small data-i18n="in5_s">Chicken &amp; turkey, a hundred ways</small></li>
+        <li><b data-i18n="in6_b">Beef, pork &amp; lamb</b><small data-i18n="in6_s">Hearty, satisfying mains</small></li>
+        <li><b data-i18n="in7_b">Fish &amp; seafood</b><small data-i18n="in7_s">Omega-3 rich and quick</small></li>
+        <li><b data-i18n="in8_b">Vegetables &amp; sides</b><small data-i18n="in8_s">Color and fiber on every plate</small></li>
+        <li><b data-i18n="in9_b">Soups &amp; stews</b><small data-i18n="in9_s">One-pot, batch-friendly</small></li>
+        <li><b data-i18n="in10_b">Desserts</b><small data-i18n="in10_s">Sweet, sugar-free, satisfying</small></li>
+        <li><b data-i18n="in11_b">Sauces, dips &amp; basics</b><small data-i18n="in11_s">The building blocks</small></li>
+      </ul>
+    </div>
+    <div class="inside-photo">
+      <img src="img/dish_3.jpg" alt="">
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ DELIVERY ============ -->
+<div class="band"><div class="wrap">
+  <div class="section-head">
+    <div class="eyebrow" style="color:#7fe3bf" data-i18n="deliv_eyebrow">How it works</div>
+    <h2 data-i18n="deliv_h2">From checkout to cooking in two minutes.</h2>
+    <p data-i18n="deliv_p">No app, no account to manage, no shipping. You buy, you download, the book is yours.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h3 data-i18n="step1_h3">Buy securely on Gumroad</h3><p data-i18n="step1_p">Card or PayPal. One payment, $13.99 — no subscription.</p></div>
+    <div class="step"><div class="n">02</div><h3 data-i18n="step2_h3">Download instantly</h3><p data-i18n="step2_p">Get both the EPUB and the print-ready PDF the moment you pay.</p></div>
+    <div class="step"><div class="n">03</div><h3 data-i18n="step3_h3">Read on any device</h3><p data-i18n="step3_p">Phone, tablet, e-reader or printed at home. Yours for life.</p></div>
+  </div>
+</div></div>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing"><div class="wrap">
+  <div class="section-head">
+    <div class="lead-rule"></div>
+    <div class="eyebrow" data-i18n="pricing_eyebrow">Choose your set</div>
+    <h2 data-i18n="pricing_h2">One volume, or the whole kitchen.</h2>
+    <p data-i18n="pricing_p">Two volumes, 600 recipes, nothing repeated — every one sugar-free, gluten-free and photographed. Take a single volume, or get both and save.</p>
+  </div>
+  <div class="pricing">
+    <div class="tier">
+      <h3 data-i18n="t1_h3">Volume 1</h3>
+      <p class="t-sub" data-i18n="t1_sub">The original — 300 recipes</p>
+      <div class="t-price">$13.99</div>
+      <ul>
+        <li data-i18n="t1_f1">300 sugar-free, gluten-free recipes</li>
+        <li data-i18n="t1_f2">A photo for every dish</li>
+        <li data-i18n="t1_f3">Net carbs on every recipe</li>
+        <li data-i18n="t1_f4">EPUB + PDF, instant</li>
+      </ul>
+      <a class="btn" data-buy="vol1" href="https://dpekarek.gumroad.com/l/longevity-kitchen" target="_blank" rel="noopener" style="background:var(--navy)" data-i18n="t1_cta">Get Volume 1</a>
+    </div>
+    <div class="tier feat" data-badge="Best value">
+      <h3 data-i18n="tb_h3">Both volumes</h3>
+      <p class="t-sub" data-i18n="tb_sub">The complete kitchen — 600 recipes</p>
+      <div class="t-price">$20 <s>$27.98</s></div>
+      <div class="save" data-i18n="tb_save">Save $7.98</div>
+      <ul>
+        <li data-i18n="tb_f1">Everything in Volume 1 &amp; 2</li>
+        <li data-i18n="tb_f2">600 recipes, none repeated</li>
+        <li data-i18n="tb_f3">Breakfasts to desserts, ferments to broths</li>
+        <li data-i18n="tb_f4">Both books, EPUB + PDF</li>
+      </ul>
+      <a class="btn gold" data-buy="bundle" href="https://dpekarek.gumroad.com" target="_blank" rel="noopener" data-i18n="tb_cta">Get both — $20</a>
+    </div>
+    <div class="tier">
+      <h3 data-i18n="t2_h3">Volume 2</h3>
+      <p class="t-sub" data-i18n="t2_sub">All-new — 300 recipes</p>
+      <div class="t-price">$13.99</div>
+      <ul>
+        <li data-i18n="t2_f1">300 brand-new recipes</li>
+        <li data-i18n="t2_f2">Ferments, bowls &amp; plant-forward mains</li>
+        <li data-i18n="t2_f3">Net carbs on every recipe</li>
+        <li data-i18n="t2_f4">EPUB + PDF, instant</li>
+      </ul>
+      <a class="btn" data-buy="vol2" href="https://dpekarek.gumroad.com/l/kwvpor" target="_blank" rel="noopener" style="background:var(--navy)" data-i18n="t2_cta">Get Volume 2</a>
+    </div>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:.9rem;margin-top:1.5rem" data-i18n="pricing_note">Every option available in all 11 languages — pick yours below.</p>
+</div></section>
+
+<!-- ============ LANGUAGES ============ -->
+<section id="languages"><div class="wrap">
+  <div class="section-head">
+    <div class="lead-rule"></div>
+    <div class="eyebrow" data-i18n="lang_eyebrow">Pick your language</div>
+    <h2 data-i18n="lang_h2">The same recipes, in your kitchen's language.</h2>
+    <p data-i18n="lang_p">Translated for cooks, not by a machine word-for-word — units, ingredients and method read naturally in each one. Both volumes and the bundle ship in every language.</p>
+  </div>
+  <div class="langs">
+    <a class="lang" href="https://dpekarek.gumroad.com/l/longevity-kitchen" target="_blank" rel="noopener"><span class="flag">🇬🇧</span><span class="l-name">English<span class="l-native">The Longevity Kitchen</span></span><span class="l-go">→</span></a>
+    <a class="lang" href="https://dpekarek.gumroad.com/l/cocina-longevidad" target="_blank" rel="noopener"><span class="flag">🇪🇸</span><span class="l-name">Español<span class="l-native">La Cocina de la Longevidad</span></span><span class="l-go">→</span></a>
+    <a class="lang" href="https://dpekarek.gumroad.com/l/kueche-langlebigkeit" target="_blank" rel="noopener"><span class="flag">🇩🇪</span><span class="l-name">Deutsch<span class="l-native">Die Küche der Langlebigkeit</span></span><span class="l-go">→</span></a>
+    <a class="lang" href="https://dpekarek.gumroad.com/l/cuisine-longevite" target="_blank" rel="noopener"><span class="flag">🇫🇷</span><span class="l-name">Français<span class="l-native">La Cuisine de la Longévité</span></span><span class="l-go">→</span></a>
+    <a class="lang" href="https://dpekarek.gumroad.com/l/cucina-longevita" target="_blank" rel="noopener"><span class="flag">🇮🇹</span><span class="l-name">Italiano<span class="l-native">La Cucina della Longevità</span></span><span class="l-go">→</span></a>
+    <a class="lang" href="https://dpekarek.gumroad.com/l/sdtbtj" target="_blank" rel="noopener"><span class="flag">🇯🇵</span><span class="l-name">日本語<span class="l-native">長寿のキッチン</span></span><span class="l-go">→</span></a>
+    <a class="lang" href="https://dpekarek.gumroad.com/l/drjgc" target="_blank" rel="noopener"><span class="flag">🇨🇳</span><span class="l-name">中文<span class="l-native">长寿厨房</span></span><span class="l-go">→</span></a>
+    <a class="lang" href="https://dpekarek.gumroad.com/l/moblan" target="_blank" rel="noopener"><span class="flag">🇷🇺</span><span class="l-name">Русский<span class="l-native">Кухня долголетия</span></span><span class="l-go">→</span></a>
+    <a class="lang" href="https://dpekarek.gumroad.com/l/lengre-livs-kjokken" target="_blank" rel="noopener"><span class="flag">🇳🇴</span><span class="l-name">Norsk<span class="l-native">Lengre Livs Kjøkken</span></span><span class="l-go">→</span></a>
+    <a class="lang" href="https://dpekarek.gumroad.com/l/livslangdens-kok" target="_blank" rel="noopener"><span class="flag">🇸🇪</span><span class="l-name">Svenska<span class="l-native">Livslängdens kök</span></span><span class="l-go">→</span></a>
+    <a class="lang" href="https://dpekarek.gumroad.com/l/langlevelsens-koekken" target="_blank" rel="noopener"><span class="flag">🇩🇰</span><span class="l-name">Dansk<span class="l-native">Langlevelsens Køkken</span></span><span class="l-go">→</span></a>
+  </div>
+</div></section>
+
+<!-- ============ VOL 2 ============ -->
+<section style="padding-top:0"><div class="wrap">
+  <div class="inside">
+    <div>
+      <div class="eyebrow" style="color:var(--gold)" data-i18n="vol2_eyebrow">Volume 2 · Now available</div>
+      <h2 style="font-size:clamp(1.7rem,4vw,2.5rem);margin:.5rem 0 1.1rem" data-i18n="vol2_h2">300 all-new recipes, none repeated.</h2>
+      <p style="color:var(--muted);margin:0 0 1.2rem" data-i18n="vol2_p">Volume 1 built the foundation; Volume 2 goes deeper — gut health, plant-forward plates and slow cooking. Same zero-sugar, zero-gluten rule, same photo on every page.</p>
+      <ul class="menu-list">
+        <li><b data-i18n="v2_1b">Breakfasts</b><small data-i18n="v2_1s">35 new morning plates</small></li>
+        <li><b data-i18n="v2_2b">Ferments &amp; gut health</b><small data-i18n="v2_2s">Krauts, pickles, cultured sides</small></li>
+        <li><b data-i18n="v2_3b">Grain-free bowls</b><small data-i18n="v2_3s">Build-ahead and balanced</small></li>
+        <li><b data-i18n="v2_4b">Salads</b><small data-i18n="v2_4s">Bright and main-sized</small></li>
+        <li><b data-i18n="v2_5b">Plant-forward mains</b><small data-i18n="v2_5s">Vegetables at the center</small></li>
+        <li><b data-i18n="v2_6b">Fish &amp; seafood</b><small data-i18n="v2_6s">Omega-3 rich</small></li>
+        <li><b data-i18n="v2_7b">Poultry</b><small data-i18n="v2_7s">Chicken &amp; turkey, reinvented</small></li>
+        <li><b data-i18n="v2_8b">Beef, pork &amp; lamb</b><small data-i18n="v2_8s">Low-and-slow mains</small></li>
+        <li><b data-i18n="v2_9b">Soups &amp; broths</b><small data-i18n="v2_9s">Collagen-rich, batch-friendly</small></li>
+        <li><b data-i18n="v2_10b">Snacks &amp; desserts</b><small data-i18n="v2_10s">Fat bombs &amp; sugar-free sweets</small></li>
+      </ul>
+      <a class="btn gold" data-buy="vol2" href="https://dpekarek.gumroad.com/l/kwvpor" target="_blank" rel="noopener" style="margin-top:1.3rem" data-i18n="vol2_cta">Get Volume 2 — $13.99</a>
+    </div>
+    <div class="inside-photo">
+      <img src="img/dish_5.jpg" alt="">
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ FAQ ============ -->
+<section style="padding-top:0"><div class="wrap">
+  <div class="section-head">
+    <div class="eyebrow" data-i18n="faq_eyebrow">Good to know</div>
+    <h2 data-i18n="faq_h2">Questions, answered.</h2>
+  </div>
+  <div class="faq">
+    <details class="q" open><summary data-i18n="q1_q">What do I actually receive?</summary><p data-i18n="q1_a">Two files: a reflowable EPUB for phones, tablets and e-readers, and a designed PDF that looks great on screen or printed. Both download the moment you buy.</p></details>
+    <details class="q"><summary data-i18n="q2_q">Which devices does it work on?</summary><p data-i18n="q2_a">Any of them. The EPUB opens in Apple Books, Google Play Books, Kindle (via import), Kobo and most readers; the PDF opens anywhere. No app or account required.</p></details>
+    <details class="q"><summary data-i18n="q3_q">What does "net carbs" mean here?</summary><p data-i18n="q3_a">An approximate net-carb figure per serving, listed on every recipe, for readers planning low-carb or keto meals. Figures assume the exact ingredients and quantities listed and aren't a substitute for professional nutritional analysis.</p></details>
+    <details class="q"><summary data-i18n="q4_q">Are the photos real food?</summary><p data-i18n="q4_a">The photography was created with the assistance of artificial intelligence. Every recipe — ingredients, quantities and method — is complete and written to be cooked.</p></details>
+    <details class="q"><summary data-i18n="q5_q">Can I get a refund?</summary><p data-i18n="q5_a">Checkout and refunds are handled by Gumroad under their buyer policy. If something's wrong with your file, reach out through your Gumroad receipt and it'll be sorted.</p></details>
+    <details class="q"><summary data-i18n="q6_q">Is this medical or weight-loss advice?</summary><p data-i18n="q6_a">No. The Longevity Kitchen is a culinary guide with general educational information from TTS Clinical Academy, an educational publisher — not a healthcare provider. It doesn't promise to treat, prevent or cure anything. If you have a medical condition or dietary restriction, check with your doctor or a registered dietitian.</p></details>
+  </div>
+</div></section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final"><div class="wrap">
+  <div class="eyebrow" data-i18n="final_eyebrow">Start tonight</div>
+  <h2 data-i18n="final_h2">Dinner that's good for you, and good.</h2>
+  <p data-i18n="final_p">600 sugar-free, gluten-free recipes across two volumes — photographed, portioned and ready to cook. One payment, yours for life.</p>
+  <div class="hero-cta" style="justify-content:center">
+    <a class="btn gold" data-buy="bundle" href="https://dpekarek.gumroad.com" target="_blank" rel="noopener" style="font-size:1.1rem" data-i18n="final_cta1">Get both volumes — $20</a>
+    <a class="btn" data-buy="vol1" href="https://dpekarek.gumroad.com/l/longevity-kitchen" target="_blank" rel="noopener" style="background:var(--navy)" data-i18n="final_cta2">Just Volume 1 — $13.99</a>
+  </div>
+  <div style="color:var(--muted);font-size:.86rem" data-i18n="final_fine">EPUB + PDF · instant download · 11 languages</div>
+</div></section>
+
+<!-- ============ FOOTER ============ -->
+<footer><div class="wrap">
+  <div class="brand">TTS Clinical <b>· Academy</b></div>
+  <small data-i18n="footer_1">The Longevity Kitchen — 300 Sugar-Free, Gluten-Free Recipes. Published under the TTS Clinical Academy imprint. © 2026 CAFMAGIL SA. All rights reserved.</small>
+  <small data-i18n="footer_2">TTS Clinical Academy is an educational publisher, not a healthcare provider. This book is for general information and education only and is not medical advice. The photographs were created with the assistance of artificial intelligence. Purchases and downloads are fulfilled by Gumroad.</small>
+</div></footer>
+
+<script>
+/* ---------- buy links per language (Vol 1); Vol 2 + bundle use the store root until live ---------- */
+var BUY={
+  en:"https://dpekarek.gumroad.com/l/longevity-kitchen",
+  es:"https://dpekarek.gumroad.com/l/cocina-longevidad",
+  de:"https://dpekarek.gumroad.com/l/kueche-langlebigkeit",
+  fr:"https://dpekarek.gumroad.com/l/cuisine-longevite",
+  it:"https://dpekarek.gumroad.com/l/cucina-longevita",
+  ja:"https://dpekarek.gumroad.com/l/sdtbtj",
+  zh:"https://dpekarek.gumroad.com/l/drjgc",
+  ru:"https://dpekarek.gumroad.com/l/moblan",
+  no:"https://dpekarek.gumroad.com/l/lengre-livs-kjokken",
+  sv:"https://dpekarek.gumroad.com/l/livslangdens-kok",
+  da:"https://dpekarek.gumroad.com/l/langlevelsens-koekken"
+};
+var STORE="https://dpekarek.gumroad.com";
+/* Vol 2 per-language (drafts; live once published). da created later → falls back to store. */
+var BUY2={
+  en:"https://dpekarek.gumroad.com/l/kwvpor",
+  es:"https://dpekarek.gumroad.com/l/yxvnsd",
+  de:"https://dpekarek.gumroad.com/l/wzrlat",
+  fr:"https://dpekarek.gumroad.com/l/iysvhj",
+  it:"https://dpekarek.gumroad.com/l/pkdnfa",
+  ja:"https://dpekarek.gumroad.com/l/fgppsv",
+  zh:"https://dpekarek.gumroad.com/l/uvnan",
+  ru:"https://dpekarek.gumroad.com/l/pbedhi",
+  no:"https://dpekarek.gumroad.com/l/njizwo",
+  sv:"https://dpekarek.gumroad.com/l/axkqr"
+};
+/* Bundle product not created in Gumroad yet → store root fallback. */
+var BUNDLE={};
+var LANGS=[["en","🇬🇧","English"],["es","🇪🇸","Español"],["de","🇩🇪","Deutsch"],["fr","🇫🇷","Français"],["it","🇮🇹","Italiano"],["ja","🇯🇵","日本語"],["zh","🇨🇳","中文"],["ru","🇷🇺","Русский"],["no","🇳🇴","Norsk"],["sv","🇸🇪","Svenska"],["da","🇩🇰","Dansk"]];
+
+var I18N={
+ en:{
+  nav_cta:"Get the book",
+  hero_eyebrow:"TTS Clinical Academy",
+  hero_h1:'Eat for longevity.<br><span class="em">300 recipes</span>, zero sugar, zero gluten.',
+  hero_sub:"Real food, made simple, for every day — with a photo for every single dish. Instant EPUB&nbsp;+&nbsp;PDF, in 11 languages.",
+  hero_cta1:"Get the book — $13.99", hero_cta2:"Compare the books",
+  hero_note:'Now in two volumes — <a href="#pricing">get both, 600 recipes, for $20 →</a>',
+  badge2:"Instant download", badge3:"Any device", badge4:"Lifetime access", ribbon:"300 recipes",
+  trust1:'<b>600</b> recipes · 2 volumes', trust2:'<b>11</b> languages', trust3:'A <b>photo</b> for every dish', trust4:'<b>Keto-friendly</b> · net carbs listed', trust5:'Secure checkout via <b>Gumroad</b>',
+  value_eyebrow:"Why this book", value_h2:"Healthy food that you actually want to cook.",
+  value_p:"Most \u201chealthy\u201d cookbooks run out after a week of the same bowls. This is a full kitchen — breakfasts to desserts, every recipe free of added sugar and gluten, every one photographed so you know exactly what you're making.",
+  card1_h3:"Zero sugar, zero gluten", card1_p:"Every recipe is built without added sugar or gluten from the ground up — not adapted, not \u201creduced.\u201d Sweetness comes from erythritol, stevia and monk fruit.",
+  card2_h3:"Net carbs on every page", card2_p:"An approximate net-carb figure per serving on every recipe, so low-carb and keto eaters can plan at a glance. Metric units with a conversion chart.",
+  card3_h3:"A photo for every dish", card3_p:"All 300 recipes are photographed, so you cook with confidence instead of guessing. Clean, compact cards — ingredients and method side by side.",
+  gallery_eyebrow:"Inside the pages", gallery_h2:"Real dishes, real photography.",
+  cap1:"Breakfasts & snacks", cap2:"Fish & seafood", cap3:"Poultry", cap4:"Soups & stews", cap5:"Vegetables & sides", cap6:"Sugar-free desserts",
+  inside_eyebrow:"What's inside", inside_h2:"A full year of meals, organised by chapter.",
+  in1_b:"Breakfasts & snacks", in1_s:"Protein- and fiber-forward starts",
+  in2_b:"Breads & low-carb bases", in2_s:"Almond, coconut & seed staples",
+  in3_b:"Pizzas & tortillas", in3_s:"Comfort, without the wheat",
+  in4_b:"Eggs & omelettes", in4_s:"Fast high-protein anchors",
+  in5_b:"Poultry", in5_s:"Chicken & turkey, a hundred ways",
+  in6_b:"Beef, pork & lamb", in6_s:"Hearty, satisfying mains",
+  in7_b:"Fish & seafood", in7_s:"Omega-3 rich and quick",
+  in8_b:"Vegetables & sides", in8_s:"Color and fiber on every plate",
+  in9_b:"Soups & stews", in9_s:"One-pot, batch-friendly",
+  in10_b:"Desserts", in10_s:"Sweet, sugar-free, satisfying",
+  in11_b:"Sauces, dips & basics", in11_s:"The building blocks",
+  deliv_eyebrow:"How it works", deliv_h2:"From checkout to cooking in two minutes.", deliv_p:"No app, no account to manage, no shipping. You buy, you download, the book is yours.",
+  step1_h3:"Buy securely on Gumroad", step1_p:"Card or PayPal. One payment, $13.99 — no subscription.",
+  step2_h3:"Download instantly", step2_p:"Get both the EPUB and the print-ready PDF the moment you pay.",
+  step3_h3:"Read on any device", step3_p:"Phone, tablet, e-reader or printed at home. Yours for life.",
+  pricing_eyebrow:"Choose your set", pricing_h2:"One volume, or the whole kitchen.", pricing_p:"Two volumes, 600 recipes, nothing repeated — every one sugar-free, gluten-free and photographed. Take a single volume, or get both and save.",
+  t1_h3:"Volume 1", t1_sub:"The original — 300 recipes", t1_f1:"300 sugar-free, gluten-free recipes", t1_f2:"A photo for every dish", t1_f3:"Net carbs on every recipe", t1_f4:"EPUB + PDF, instant", t1_cta:"Get Volume 1",
+  tb_h3:"Both volumes", tb_sub:"The complete kitchen — 600 recipes", tb_save:"Save $7.98", tb_f1:"Everything in Volume 1 & 2", tb_f2:"600 recipes, none repeated", tb_f3:"Breakfasts to desserts, ferments to broths", tb_f4:"Both books, EPUB + PDF", tb_cta:"Get both — $20", tb_badge:"Best value",
+  t2_h3:"Volume 2", t2_sub:"All-new — 300 recipes", t2_f1:"300 brand-new recipes", t2_f2:"Ferments, bowls & plant-forward mains", t2_f3:"Net carbs on every recipe", t2_f4:"EPUB + PDF, instant", t2_cta:"Get Volume 2",
+  pricing_note:"Every option available in all 11 languages — pick yours below.",
+  lang_eyebrow:"Pick your language", lang_h2:"The same recipes, in your kitchen's language.", lang_p:"Translated for cooks, not by a machine word-for-word — units, ingredients and method read naturally in each one. Both volumes and the bundle ship in every language.",
+  vol2_eyebrow:"Volume 2 · Now available", vol2_h2:"300 all-new recipes, none repeated.", vol2_p:"Volume 1 built the foundation; Volume 2 goes deeper — gut health, plant-forward plates and slow cooking. Same zero-sugar, zero-gluten rule, same photo on every page.",
+  v2_1b:"Breakfasts", v2_1s:"35 new morning plates", v2_2b:"Ferments & gut health", v2_2s:"Krauts, pickles, cultured sides", v2_3b:"Grain-free bowls", v2_3s:"Build-ahead and balanced", v2_4b:"Salads", v2_4s:"Bright and main-sized", v2_5b:"Plant-forward mains", v2_5s:"Vegetables at the center", v2_6b:"Fish & seafood", v2_6s:"Omega-3 rich", v2_7b:"Poultry", v2_7s:"Chicken & turkey, reinvented", v2_8b:"Beef, pork & lamb", v2_8s:"Low-and-slow mains", v2_9b:"Soups & broths", v2_9s:"Collagen-rich, batch-friendly", v2_10b:"Snacks & desserts", v2_10s:"Fat bombs & sugar-free sweets", vol2_cta:"Get Volume 2 — $13.99",
+  faq_eyebrow:"Good to know", faq_h2:"Questions, answered.",
+  q1_q:"What do I actually receive?", q1_a:"Two files: a reflowable EPUB for phones, tablets and e-readers, and a designed PDF that looks great on screen or printed. Both download the moment you buy.",
+  q2_q:"Which devices does it work on?", q2_a:"Any of them. The EPUB opens in Apple Books, Google Play Books, Kindle (via import), Kobo and most readers; the PDF opens anywhere. No app or account required.",
+  q3_q:"What does \u201cnet carbs\u201d mean here?", q3_a:"An approximate net-carb figure per serving, listed on every recipe, for readers planning low-carb or keto meals. Figures assume the exact ingredients and quantities listed and aren't a substitute for professional nutritional analysis.",
+  q4_q:"Are the photos real food?", q4_a:"The photography was created with the assistance of artificial intelligence. Every recipe — ingredients, quantities and method — is complete and written to be cooked.",
+  q5_q:"Can I get a refund?", q5_a:"Checkout and refunds are handled by Gumroad under their buyer policy. If something's wrong with your file, reach out through your Gumroad receipt and it'll be sorted.",
+  q6_q:"Is this medical or weight-loss advice?", q6_a:"No. The Longevity Kitchen is a culinary guide with general educational information from TTS Clinical Academy, an educational publisher — not a healthcare provider. It doesn't promise to treat, prevent or cure anything. If you have a medical condition or dietary restriction, check with your doctor or a registered dietitian.",
+  final_eyebrow:"Start tonight", final_h2:"Dinner that's good for you, and good.", final_p:"600 sugar-free, gluten-free recipes across two volumes — photographed, portioned and ready to cook. One payment, yours for life.",
+  final_cta1:"Get both volumes — $20", final_cta2:"Just Volume 1 — $13.99", final_fine:"EPUB + PDF · instant download · 11 languages",
+  footer_1:"The Longevity Kitchen — 300 Sugar-Free, Gluten-Free Recipes. Published under the TTS Clinical Academy imprint. © 2026 CAFMAGIL SA. All rights reserved.",
+  footer_2:"TTS Clinical Academy is an educational publisher, not a healthcare provider. This book is for general information and education only and is not medical advice. The photographs were created with the assistance of artificial intelligence. Purchases and downloads are fulfilled by Gumroad."
+ },
+ es:{
+  nav_cta:"Consigue el libro",
+  hero_eyebrow:"TTS Clinical Academy",
+  hero_h1:'Come para vivir más.<br><span class="em">300 recetas</span>, sin azúcar, sin gluten.',
+  hero_sub:"Comida de verdad, sencilla, para cada día — con una foto de cada plato. EPUB&nbsp;+&nbsp;PDF al instante, en 11 idiomas.",
+  hero_cta1:"Consigue el libro — 13,99 $", hero_cta2:"Comparar los libros",
+  hero_note:'Ahora en dos volúmenes — <a href="#pricing">llévate los dos, 600 recetas, por 20 $ →</a>',
+  badge2:"Descarga instantánea", badge3:"Cualquier dispositivo", badge4:"Acceso de por vida", ribbon:"300 recetas",
+  trust1:'<b>600</b> recetas · 2 volúmenes', trust2:'<b>11</b> idiomas', trust3:'Una <b>foto</b> de cada plato', trust4:'<b>Apto keto</b> · carbohidratos netos', trust5:'Pago seguro con <b>Gumroad</b>',
+  value_eyebrow:"Por qué este libro", value_h2:"Comida sana que de verdad te apetece cocinar.",
+  value_p:"La mayoría de los recetarios \u201csaludables\u201d se agotan tras una semana de los mismos bowls. Esto es una cocina completa — del desayuno al postre, cada receta sin azúcar ni gluten añadidos, y todas fotografiadas para que sepas exactamente qué estás haciendo.",
+  card1_h3:"Cero azúcar, cero gluten", card1_p:"Cada receta está pensada sin azúcar ni gluten añadidos desde el origen — no adaptada, no \u201creducida.\u201d El dulzor viene del eritritol, la estevia y la fruta del monje.",
+  card2_h3:"Carbohidratos netos en cada página", card2_p:"Una cifra aproximada de carbohidratos netos por ración en cada receta, para que quien sigue low-carb o keto planifique de un vistazo. Unidades métricas con tabla de conversión.",
+  card3_h3:"Una foto de cada plato", card3_p:"Las 300 recetas están fotografiadas, para que cocines con seguridad en vez de adivinar. Fichas limpias y compactas — ingredientes y método uno al lado del otro.",
+  gallery_eyebrow:"Por dentro", gallery_h2:"Platos reales, fotografía real.",
+  cap1:"Desayunos y snacks", cap2:"Pescado y marisco", cap3:"Aves", cap4:"Sopas y guisos", cap5:"Verduras y guarniciones", cap6:"Postres sin azúcar",
+  inside_eyebrow:"Qué incluye", inside_h2:"Un año entero de comidas, organizado por capítulos.",
+  in1_b:"Desayunos y snacks", in1_s:"Comienzos ricos en proteína y fibra",
+  in2_b:"Panes y bases bajas en carbos", in2_s:"Básicos de almendra, coco y semillas",
+  in3_b:"Pizzas y tortillas", in3_s:"Lo de siempre, sin trigo",
+  in4_b:"Huevos y tortillas francesas", in4_s:"Anclas rápidas y proteicas",
+  in5_b:"Aves", in5_s:"Pollo y pavo, de cien formas",
+  in6_b:"Ternera, cerdo y cordero", in6_s:"Platos contundentes y saciantes",
+  in7_b:"Pescado y marisco", in7_s:"Rico en omega-3 y rápido",
+  in8_b:"Verduras y guarniciones", in8_s:"Color y fibra en cada plato",
+  in9_b:"Sopas y guisos", in9_s:"De una olla, ideales para tandas",
+  in10_b:"Postres", in10_s:"Dulces, sin azúcar, saciantes",
+  in11_b:"Salsas, dips y básicos", in11_s:"Los cimientos",
+  deliv_eyebrow:"Cómo funciona", deliv_h2:"Del pago a los fogones en dos minutos.", deliv_p:"Sin app, sin cuenta que gestionar, sin envíos. Compras, descargas y el libro es tuyo.",
+  step1_h3:"Compra segura en Gumroad", step1_p:"Tarjeta o PayPal. Un solo pago, 13,99 $ — sin suscripción.",
+  step2_h3:"Descarga al instante", step2_p:"Recibes el EPUB y el PDF listo para imprimir en cuanto pagas.",
+  step3_h3:"Léelo en cualquier dispositivo", step3_p:"Móvil, tablet, e-reader o impreso en casa. Tuyo de por vida.",
+  pricing_eyebrow:"Elige tu set", pricing_h2:"Un volumen, o toda la cocina.", pricing_p:"Dos volúmenes, 600 recetas, nada repetido — todas sin azúcar, sin gluten y fotografiadas. Llévate un solo volumen, o los dos y ahorra.",
+  t1_h3:"Volumen 1", t1_sub:"El original — 300 recetas", t1_f1:"300 recetas sin azúcar ni gluten", t1_f2:"Una foto de cada plato", t1_f3:"Carbohidratos netos en cada receta", t1_f4:"EPUB + PDF, al instante", t1_cta:"Consigue el Volumen 1",
+  tb_h3:"Los dos volúmenes", tb_sub:"La cocina completa — 600 recetas", tb_save:"Ahorra 7,98 $", tb_f1:"Todo del Volumen 1 y 2", tb_f2:"600 recetas, ninguna repetida", tb_f3:"Del desayuno al postre, de fermentos a caldos", tb_f4:"Los dos libros, EPUB + PDF", tb_cta:"Llévate los dos — 20 $", tb_badge:"La mejor opción",
+  t2_h3:"Volumen 2", t2_sub:"Todo nuevo — 300 recetas", t2_f1:"300 recetas totalmente nuevas", t2_f2:"Fermentos, bowls y platos vegetales", t2_f3:"Carbohidratos netos en cada receta", t2_f4:"EPUB + PDF, al instante", t2_cta:"Consigue el Volumen 2",
+  pricing_note:"Todas las opciones disponibles en los 11 idiomas — elige el tuyo abajo.",
+  lang_eyebrow:"Elige tu idioma", lang_h2:"Las mismas recetas, en el idioma de tu cocina.", lang_p:"Traducidas para quien cocina, no palabra por palabra a máquina — unidades, ingredientes y método se leen con naturalidad en cada idioma. Los dos volúmenes y el pack están en todos los idiomas.",
+  vol2_eyebrow:"Volumen 2 · Ya disponible", vol2_h2:"300 recetas nuevas, ninguna repetida.", vol2_p:"El Volumen 1 puso los cimientos; el Volumen 2 va más allá — salud intestinal, platos vegetales y cocción lenta. La misma regla sin azúcar ni gluten, la misma foto en cada página.",
+  v2_1b:"Desayunos", v2_1s:"35 nuevos platos de mañana", v2_2b:"Fermentos y salud intestinal", v2_2s:"Chucrut, encurtidos, guarniciones fermentadas", v2_3b:"Bowls sin cereales", v2_3s:"Listos de antemano y equilibrados", v2_4b:"Ensaladas", v2_4s:"Vivas y como plato principal", v2_5b:"Platos vegetales", v2_5s:"La verdura en el centro", v2_6b:"Pescado y marisco", v2_6s:"Rico en omega-3", v2_7b:"Aves", v2_7s:"Pollo y pavo, reinventados", v2_8b:"Ternera, cerdo y cordero", v2_8s:"Platos de cocción lenta", v2_9b:"Sopas y caldos", v2_9s:"Ricos en colágeno, ideales para tandas", v2_10b:"Snacks y postres", v2_10s:"Fat bombs y dulces sin azúcar", vol2_cta:"Consigue el Volumen 2 — 13,99 $",
+  faq_eyebrow:"Bueno saberlo", faq_h2:"Preguntas, resueltas.",
+  q1_q:"¿Qué recibo exactamente?", q1_a:"Dos archivos: un EPUB adaptable para móviles, tablets y e-readers, y un PDF maquetado que se ve genial en pantalla o impreso. Ambos se descargan en cuanto compras.",
+  q2_q:"¿En qué dispositivos funciona?", q2_a:"En todos. El EPUB se abre en Apple Books, Google Play Books, Kindle (importándolo), Kobo y la mayoría de lectores; el PDF se abre en cualquier parte. Sin app ni cuenta.",
+  q3_q:"¿Qué significa aquí \u201ccarbohidratos netos\u201d?", q3_a:"Una cifra aproximada de carbohidratos netos por ración, en cada receta, para quien planifica comidas low-carb o keto. Las cifras asumen los ingredientes y cantidades indicados y no sustituyen a un análisis nutricional profesional.",
+  q4_q:"¿Las fotos son de comida real?", q4_a:"La fotografía se creó con ayuda de inteligencia artificial. Cada receta — ingredientes, cantidades y método — está completa y escrita para cocinarse.",
+  q5_q:"¿Puedo pedir un reembolso?", q5_a:"El pago y los reembolsos los gestiona Gumroad según su política de compra. Si hay algún problema con tu archivo, escribe desde tu recibo de Gumroad y se resolverá.",
+  q6_q:"¿Es consejo médico o para adelgazar?", q6_a:"No. La Cocina de la Longevidad es una guía culinaria con información general y educativa de TTS Clinical Academy, una editorial educativa — no un proveedor sanitario. No promete tratar, prevenir ni curar nada. Si tienes una afección médica o una restricción dietética, consulta con tu médico o con un dietista-nutricionista.",
+  final_eyebrow:"Empieza esta noche", final_h2:"Una cena que te sienta bien, y está buena.", final_p:"600 recetas sin azúcar ni gluten en dos volúmenes — fotografiadas, con raciones y listas para cocinar. Un solo pago, tuyo de por vida.",
+  final_cta1:"Llévate los dos volúmenes — 20 $", final_cta2:"Solo el Volumen 1 — 13,99 $", final_fine:"EPUB + PDF · descarga instantánea · 11 idiomas",
+  footer_1:"La Cocina de la Longevidad — 300 recetas sin azúcar ni gluten. Publicado bajo el sello TTS Clinical Academy. © 2026 CAFMAGIL SA. Todos los derechos reservados.",
+  footer_2:"TTS Clinical Academy es una editorial educativa, no un proveedor sanitario. Este libro es solo información general y educativa, no consejo médico. Las fotografías se crearon con ayuda de inteligencia artificial. Las compras y descargas las gestiona Gumroad."
+ },
+ de:{"nav_cta": "Zum Buch", "hero_eyebrow": "TTS Clinical Academy", "hero_h1": "Iss für ein langes Leben.<br><span class=\"em\">300 Rezepte</span>, null Zucker, null Gluten.", "hero_sub": "Echtes Essen, einfach gemacht, für jeden Tag — mit einem Foto zu jedem einzelnen Gericht. EPUB&nbsp;+&nbsp;PDF sofort, in 11 Sprachen.", "hero_cta1": "Zum Buch — 13,99 $", "hero_cta2": "Bücher vergleichen", "hero_note": "Jetzt in zwei Bänden — <a href=\"#pricing\">beide sichern, 600 Rezepte, für 20 $ →</a>", "badge2": "Sofort-Download", "badge3": "Jedes Gerät", "badge4": "Lebenslanger Zugang", "ribbon": "300 Rezepte", "trust1": "<b>600</b> Rezepte · 2 Bände", "trust2": "<b>11</b> Sprachen", "trust3": "Ein <b>Foto</b> zu jedem Gericht", "trust4": "<b>Keto-geeignet</b> · Netto-Kohlenhydrate", "trust5": "Sicher bezahlen über <b>Gumroad</b>", "value_eyebrow": "Warum dieses Buch", "value_h2": "Gesundes Essen, das du wirklich kochen willst.", "value_p": "Den meisten “gesunden” Kochbüchern geht nach einer Woche gleicher Bowls die Luft aus. Das hier ist eine ganze Küche — vom Frühstück bis zum Dessert, jedes Rezept ohne zugesetzten Zucker und ohne Gluten, jedes fotografiert, damit du genau weißt, was du zubereitest.", "card1_h3": "Null Zucker, null Gluten", "card1_p": "Jedes Rezept ist von Grund auf ohne zugesetzten Zucker und ohne Gluten gedacht — nicht angepasst, nicht “reduziert”. Die Süße kommt aus Erythrit, Stevia und Mönchsfrucht.", "card2_h3": "Netto-Kohlenhydrate auf jeder Seite", "card2_p": "Ein ungefährer Wert an Netto-Kohlenhydraten pro Portion bei jedem Rezept, damit Low-Carb- und keto-Esser auf einen Blick planen können. Metrische Einheiten mit Umrechnungstabelle.", "card3_h3": "Ein Foto zu jedem Gericht", "card3_p": "Alle 300 Rezepte sind fotografiert, damit du mit Sicherheit kochst statt zu raten. Klare, kompakte Karten — Zutaten und Zubereitung nebeneinander.", "gallery_eyebrow": "Ein Blick ins Buch", "gallery_h2": "Echte Gerichte, echte Fotografie.", "cap1": "Frühstück & Snacks", "cap2": "Fisch & Meeresfrüchte", "cap3": "Geflügel", "cap4": "Suppen & Eintöpfe", "cap5": "Gemüse & Beilagen", "cap6": "Zuckerfreie Desserts", "inside_eyebrow": "Was drinsteckt", "inside_h2": "Ein ganzes Jahr an Mahlzeiten, nach Kapiteln geordnet.", "in1_b": "Frühstück & Snacks", "in1_s": "Protein- und ballaststoffreiche Starts", "in2_b": "Brote & Low-Carb-Grundlagen", "in2_s": "Klassiker aus Mandel, Kokos & Saaten", "in3_b": "Pizzen & Tortillas", "in3_s": "Soulfood, ohne Weizen", "in4_b": "Eier & Omeletts", "in4_s": "Schnelle, proteinreiche Grundgerichte", "in5_b": "Geflügel", "in5_s": "Huhn & Pute, auf hundert Arten", "in6_b": "Rind, Schwein & Lamm", "in6_s": "Deftige, sättigende Hauptgerichte", "in7_b": "Fisch & Meeresfrüchte", "in7_s": "Reich an Omega-3 und schnell", "in8_b": "Gemüse & Beilagen", "in8_s": "Farbe und Ballaststoffe auf jedem Teller", "in9_b": "Suppen & Eintöpfe", "in9_s": "Ein-Topf, gut auf Vorrat", "in10_b": "Desserts", "in10_s": "Süß, zuckerfrei, sättigend", "in11_b": "Saucen, Dips & Basics", "in11_s": "Die Bausteine", "deliv_eyebrow": "So funktioniert's", "deliv_h2": "Vom Bezahlen zum Kochen in zwei Minuten.", "deliv_p": "Keine App, kein Konto zu verwalten, kein Versand. Du kaufst, du lädst herunter, das Buch gehört dir.", "step1_h3": "Sicher bei Gumroad kaufen", "step1_p": "Karte oder PayPal. Eine Zahlung, 13,99 $ — kein Abo.", "step2_h3": "Sofort herunterladen", "step2_p": "Du bekommst das EPUB und das druckfertige PDF in dem Moment, in dem du zahlst.", "step3_h3": "Auf jedem Gerät lesen", "step3_p": "Handy, Tablet, E-Reader oder zu Hause ausgedruckt. Deins fürs Leben.", "pricing_eyebrow": "Wähle dein Set", "pricing_h2": "Ein Band, oder die ganze Küche.", "pricing_p": "Zwei Bände, 600 Rezepte, nichts doppelt — alle zuckerfrei, glutenfrei und fotografiert. Nimm einen einzelnen Band, oder beide und spare.", "t1_h3": "Band 1", "t1_sub": "Das Original — 300 Rezepte", "t1_f1": "300 zuckerfreie, glutenfreie Rezepte", "t1_f2": "Ein Foto zu jedem Gericht", "t1_f3": "Netto-Kohlenhydrate bei jedem Rezept", "t1_f4": "EPUB + PDF, sofort", "t1_cta": "Band 1 sichern", "tb_h3": "Beide Bände", "tb_sub": "Die komplette Küche — 600 Rezepte", "tb_save": "Spare 7,98 $", "tb_f1": "Alles aus Band 1 & 2", "tb_f2": "600 Rezepte, keins doppelt", "tb_f3": "Vom Frühstück bis zum Dessert, von Fermenten bis zu Brühen", "tb_f4": "Beide Bücher, EPUB + PDF", "tb_cta": "Beide sichern — 20 $", "tb_badge": "Bestes Angebot", "t2_h3": "Band 2", "t2_sub": "Ganz neu — 300 Rezepte", "t2_f1": "300 brandneue Rezepte", "t2_f2": "Fermente, Bowls & gemüsebetonte Hauptgerichte", "t2_f3": "Netto-Kohlenhydrate bei jedem Rezept", "t2_f4": "EPUB + PDF, sofort", "t2_cta": "Band 2 sichern", "pricing_note": "Jede Option in allen 11 Sprachen verfügbar — wähle deine unten.", "lang_eyebrow": "Wähle deine Sprache", "lang_h2": "Dieselben Rezepte, in der Sprache deiner Küche.", "lang_p": "Für Kochende übersetzt, nicht maschinell Wort für Wort — Einheiten, Zutaten und Zubereitung lesen sich in jeder Sprache natürlich. Beide Bände und das Bundle gibt es in jeder Sprache.", "vol2_eyebrow": "Band 2 · Jetzt erhältlich", "vol2_h2": "300 ganz neue Rezepte, keins doppelt.", "vol2_p": "Band 1 hat das Fundament gelegt; Band 2 geht tiefer — Darmgesundheit, gemüsebetonte Teller und langsames Garen. Dieselbe Regel ohne Zucker, ohne Gluten, dasselbe Foto auf jeder Seite.", "v2_1b": "Frühstück", "v2_1s": "35 neue Morgenteller", "v2_2b": "Fermente & Darmgesundheit", "v2_2s": "Kraut, Eingelegtes, fermentierte Beilagen", "v2_3b": "Getreidefreie Bowls", "v2_3s": "Vorbereitet und ausgewogen", "v2_4b": "Salate", "v2_4s": "Frisch und als Hauptgericht", "v2_5b": "Gemüsebetonte Hauptgerichte", "v2_5s": "Das Gemüse im Mittelpunkt", "v2_6b": "Fisch & Meeresfrüchte", "v2_6s": "Reich an Omega-3", "v2_7b": "Geflügel", "v2_7s": "Huhn & Pute, neu gedacht", "v2_8b": "Rind, Schwein & Lamm", "v2_8s": "Langsam geschmorte Hauptgerichte", "v2_9b": "Suppen & Brühen", "v2_9s": "Reich an Kollagen, gut auf Vorrat", "v2_10b": "Snacks & Desserts", "v2_10s": "Fat Bombs & zuckerfreie Süßigkeiten", "vol2_cta": "Band 2 sichern — 13,99 $", "faq_eyebrow": "Gut zu wissen", "faq_h2": "Fragen, beantwortet.", "q1_q": "Was bekomme ich eigentlich?", "q1_a": "Zwei Dateien: ein umfließbares EPUB für Handys, Tablets und E-Reader, und ein gestaltetes PDF, das am Bildschirm wie im Druck top aussieht. Beide lädst du in dem Moment herunter, in dem du kaufst.", "q2_q": "Auf welchen Geräten funktioniert es?", "q2_a": "Auf allen. Das EPUB öffnet sich in Apple Books, Google Play Books, Kindle (per Import), Kobo und den meisten Readern; das PDF öffnet sich überall. Keine App, kein Konto nötig.", "q3_q": "Was bedeutet hier “Netto-Kohlenhydrate”?", "q3_a": "Ein ungefährer Wert an Netto-Kohlenhydraten pro Portion, bei jedem Rezept angegeben, für Leserinnen und Leser, die Low-Carb- oder keto-Mahlzeiten planen. Die Werte gehen von den genau angegebenen Zutaten und Mengen aus und ersetzen keine professionelle Nährwertanalyse.", "q4_q": "Sind die Fotos echtes Essen?", "q4_a": "Die Fotografie wurde mithilfe künstlicher Intelligenz erstellt. Jedes Rezept — Zutaten, Mengen und Zubereitung — ist vollständig und so geschrieben, dass man danach kochen kann.", "q5_q": "Kann ich eine Rückerstattung bekommen?", "q5_a": "Kauf und Rückerstattungen wickelt Gumroad nach seiner Käuferrichtlinie ab. Wenn mit deiner Datei etwas nicht stimmt, melde dich über deinen Gumroad-Beleg, und es wird geklärt.", "q6_q": "Ist das medizinischer oder Abnehm-Rat?", "q6_a": "Nein. Die Küche der Langlebigkeit ist ein kulinarischer Ratgeber mit allgemeinen, bildenden Informationen von TTS Clinical Academy, einem Bildungsverlag — kein Gesundheitsdienstleister. Es verspricht nicht, irgendetwas zu behandeln, vorzubeugen oder zu heilen. Wenn du eine Erkrankung oder eine Ernährungseinschränkung hast, sprich mit deiner Ärztin oder deinem Arzt oder einer anerkannten Ernährungsfachkraft.", "final_eyebrow": "Fang heute Abend an", "final_h2": "Ein Abendessen, das dir guttut und gut schmeckt.", "final_p": "600 zuckerfreie, glutenfreie Rezepte über zwei Bände — fotografiert, portioniert und bereit zum Kochen. Eine Zahlung, deins fürs Leben.", "final_cta1": "Beide Bände sichern — 20 $", "final_cta2": "Nur Band 1 — 13,99 $", "final_fine": "EPUB + PDF · Sofort-Download · 11 Sprachen", "footer_1": "Die Küche der Langlebigkeit — 300 zuckerfreie, glutenfreie Rezepte. Erschienen unter dem Imprint TTS Clinical Academy. © 2026 CAFMAGIL SA. Alle Rechte vorbehalten.", "footer_2": "TTS Clinical Academy ist ein Bildungsverlag, kein Gesundheitsdienstleister. Dieses Buch dient allein der allgemeinen Information und Bildung und ist kein medizinischer Rat. Die Fotografien wurden mithilfe künstlicher Intelligenz erstellt. Käufe und Downloads werden von Gumroad abgewickelt."},
+ fr:{"nav_cta": "Obtenir le livre", "hero_eyebrow": "TTS Clinical Academy", "hero_h1": "Mangez pour la longévité.<br><span class=\"em\">300 recettes</span>, zéro sucre, zéro gluten.", "hero_sub": "De la vraie cuisine, simple, pour chaque jour — avec une photo pour chaque plat. EPUB&nbsp;+&nbsp;PDF immédiats, en 11 langues.", "hero_cta1": "Obtenir le livre — 13,99 $", "hero_cta2": "Comparer les livres", "hero_note": "Désormais en deux volumes — <a href=\"#pricing\">prenez les deux, 600 recettes, pour 20 $ →</a>", "badge2": "Téléchargement immédiat", "badge3": "Tout appareil", "badge4": "Accès à vie", "ribbon": "300 recettes", "trust1": "<b>600</b> recettes · 2 volumes", "trust2": "<b>11</b> langues", "trust3": "Une <b>photo</b> pour chaque plat", "trust4": "<b>Compatible céto</b> · glucides nets", "trust5": "Paiement sécurisé via <b>Gumroad</b>", "value_eyebrow": "Pourquoi ce livre", "value_h2": "Une cuisine saine que vous avez vraiment envie de préparer.", "value_p": "La plupart des livres de cuisine “santé” s'essoufflent après une semaine des mêmes bowls. Ici, c'est une cuisine complète — du petit-déjeuner au dessert, chaque recette sans sucre ni gluten ajoutés, et toutes photographiées pour que vous sachiez exactement ce que vous préparez.", "card1_h3": "Zéro sucre, zéro gluten", "card1_p": "Chaque recette est conçue sans sucre ni gluten ajoutés dès le départ — pas adaptée, pas “allégée”. Le sucré vient de l'érythritol, de la stévia et du fruit du moine.", "card2_h3": "Glucides nets sur chaque page", "card2_p": "Une valeur approximative de glucides nets par portion sur chaque recette, pour que les adeptes du low-carb et du keto planifient d'un coup d'œil. Unités métriques avec table de conversion.", "card3_h3": "Une photo pour chaque plat", "card3_p": "Les 300 recettes sont photographiées, pour que vous cuisiniez en confiance au lieu de deviner. Des fiches nettes et compactes — ingrédients et préparation côte à côte.", "gallery_eyebrow": "Au fil des pages", "gallery_h2": "De vrais plats, de vraies photos.", "cap1": "Petits-déjeuners & en-cas", "cap2": "Poissons & fruits de mer", "cap3": "Volailles", "cap4": "Soupes & ragoûts", "cap5": "Légumes & accompagnements", "cap6": "Desserts sans sucre", "inside_eyebrow": "Ce que contient le livre", "inside_h2": "Une année entière de repas, organisée par chapitres.", "in1_b": "Petits-déjeuners & en-cas", "in1_s": "Des débuts riches en protéines et en fibres", "in2_b": "Pains & bases pauvres en glucides", "in2_s": "Les essentiels à l'amande, à la coco & aux graines", "in3_b": "Pizzas & tortillas", "in3_s": "Le réconfort, sans le blé", "in4_b": "Œufs & omelettes", "in4_s": "Des bases rapides et protéinées", "in5_b": "Volailles", "in5_s": "Poulet & dinde, de cent façons", "in6_b": "Bœuf, porc & agneau", "in6_s": "Des plats copieux et rassasiants", "in7_b": "Poissons & fruits de mer", "in7_s": "Riches en oméga-3 et rapides", "in8_b": "Légumes & accompagnements", "in8_s": "De la couleur et des fibres dans chaque assiette", "in9_b": "Soupes & ragoûts", "in9_s": "En une casserole, parfaits en grandes quantités", "in10_b": "Desserts", "in10_s": "Sucrés, sans sucre, rassasiants", "in11_b": "Sauces, dips & basiques", "in11_s": "Les fondations", "deliv_eyebrow": "Comment ça marche", "deliv_h2": "Du paiement aux fourneaux en deux minutes.", "deliv_p": "Pas d'appli, pas de compte à gérer, pas de livraison. Vous achetez, vous téléchargez, le livre est à vous.", "step1_h3": "Achetez en toute sécurité sur Gumroad", "step1_p": "Carte ou PayPal. Un seul paiement, 13,99 $ — sans abonnement.", "step2_h3": "Téléchargez instantanément", "step2_p": "Vous recevez l'EPUB et le PDF prêt à imprimer dès le paiement.", "step3_h3": "Lisez sur tout appareil", "step3_p": "Téléphone, tablette, liseuse ou imprimé à la maison. À vous pour la vie.", "pricing_eyebrow": "Choisissez votre formule", "pricing_h2": "Un volume, ou toute la cuisine.", "pricing_p": "Deux volumes, 600 recettes, rien en double — toutes sans sucre, sans gluten et photographiées. Prenez un seul volume, ou les deux et économisez.", "t1_h3": "Volume 1", "t1_sub": "L'original — 300 recettes", "t1_f1": "300 recettes sans sucre ni gluten", "t1_f2": "Une photo pour chaque plat", "t1_f3": "Glucides nets sur chaque recette", "t1_f4": "EPUB + PDF, immédiat", "t1_cta": "Obtenir le Volume 1", "tb_h3": "Les deux volumes", "tb_sub": "La cuisine complète — 600 recettes", "tb_save": "Économisez 7,98 $", "tb_f1": "Tout du Volume 1 & 2", "tb_f2": "600 recettes, aucune en double", "tb_f3": "Du petit-déjeuner au dessert, des ferments aux bouillons", "tb_f4": "Les deux livres, EPUB + PDF", "tb_cta": "Prendre les deux — 20 $", "tb_badge": "Meilleure offre", "t2_h3": "Volume 2", "t2_sub": "Tout nouveau — 300 recettes", "t2_f1": "300 recettes inédites", "t2_f2": "Ferments, bowls & plats végétaux", "t2_f3": "Glucides nets sur chaque recette", "t2_f4": "EPUB + PDF, immédiat", "t2_cta": "Obtenir le Volume 2", "pricing_note": "Toutes les options disponibles dans les 11 langues — choisissez la vôtre ci-dessous.", "lang_eyebrow": "Choisissez votre langue", "lang_h2": "Les mêmes recettes, dans la langue de votre cuisine.", "lang_p": "Traduites pour celles et ceux qui cuisinent, pas mot à mot par une machine — unités, ingrédients et préparation se lisent naturellement dans chaque langue. Les deux volumes et le pack existent dans toutes les langues.", "vol2_eyebrow": "Volume 2 · Disponible", "vol2_h2": "300 recettes inédites, aucune en double.", "vol2_p": "Le Volume 1 a posé les bases ; le Volume 2 va plus loin — santé intestinale, assiettes végétales et cuisson lente. La même règle sans sucre, sans gluten, la même photo sur chaque page.", "v2_1b": "Petits-déjeuners", "v2_1s": "35 nouvelles assiettes du matin", "v2_2b": "Ferments & santé intestinale", "v2_2s": "Choucroutes, pickles, accompagnements fermentés", "v2_3b": "Bowls sans céréales", "v2_3s": "À préparer à l'avance et équilibrés", "v2_4b": "Salades", "v2_4s": "Vives et en plat principal", "v2_5b": "Plats végétaux", "v2_5s": "Le légume au centre", "v2_6b": "Poissons & fruits de mer", "v2_6s": "Riches en oméga-3", "v2_7b": "Volailles", "v2_7s": "Poulet & dinde, réinventés", "v2_8b": "Bœuf, porc & agneau", "v2_8s": "Plats mijotés longuement", "v2_9b": "Soupes & bouillons", "v2_9s": "Riches en collagène, parfaits en grandes quantités", "v2_10b": "En-cas & desserts", "v2_10s": "Fat bombs & douceurs sans sucre", "vol2_cta": "Obtenir le Volume 2 — 13,99 $", "faq_eyebrow": "Bon à savoir", "faq_h2": "Vos questions, nos réponses.", "q1_q": "Qu'est-ce que je reçois exactement ?", "q1_a": "Deux fichiers : un EPUB adaptable pour téléphones, tablettes et liseuses, et un PDF mis en page qui rend aussi bien à l'écran qu'imprimé. Les deux se téléchargent dès l'achat.", "q2_q": "Sur quels appareils ça fonctionne ?", "q2_a": "Sur tous. L'EPUB s'ouvre dans Apple Books, Google Play Books, Kindle (par import), Kobo et la plupart des liseuses ; le PDF s'ouvre partout. Aucune appli ni aucun compte requis.", "q3_q": "Que signifient ici “glucides nets” ?", "q3_a": "Une valeur approximative de glucides nets par portion, indiquée sur chaque recette, pour les lecteurs qui planifient des repas low-carb ou keto. Les valeurs supposent les ingrédients et quantités exactement indiqués et ne remplacent pas une analyse nutritionnelle professionnelle.", "q4_q": "Les photos sont-elles de vrais plats ?", "q4_a": "La photographie a été créée avec l'aide de l'intelligence artificielle. Chaque recette — ingrédients, quantités et préparation — est complète et écrite pour être cuisinée.", "q5_q": "Puis-je obtenir un remboursement ?", "q5_a": "Le paiement et les remboursements sont gérés par Gumroad selon sa politique acheteur. Si un problème concerne votre fichier, écrivez via votre reçu Gumroad et ce sera réglé.", "q6_q": "Est-ce un conseil médical ou minceur ?", "q6_a": "Non. La Cuisine de la Longévité est un guide culinaire proposant des informations générales et éducatives de TTS Clinical Academy, un éditeur éducatif — pas un professionnel de santé. Il ne promet pas de traiter, prévenir ni guérir quoi que ce soit. Si vous avez une affection médicale ou une restriction alimentaire, consultez votre médecin ou un diététicien diplômé.", "final_eyebrow": "Commencez ce soir", "final_h2": "Un dîner qui vous fait du bien, et qui est bon.", "final_p": "600 recettes sans sucre ni gluten réparties sur deux volumes — photographiées, portionnées et prêtes à cuisiner. Un seul paiement, à vous pour la vie.", "final_cta1": "Prendre les deux volumes — 20 $", "final_cta2": "Juste le Volume 1 — 13,99 $", "final_fine": "EPUB + PDF · téléchargement immédiat · 11 langues", "footer_1": "La Cuisine de la Longévité — 300 recettes sans sucre ni gluten. Publié sous le label TTS Clinical Academy. © 2026 CAFMAGIL SA. Tous droits réservés.", "footer_2": "TTS Clinical Academy est un éditeur éducatif, pas un professionnel de santé. Ce livre a une vocation d'information générale et d'éducation seulement et ne constitue pas un conseil médical. Les photographies ont été créées avec l'aide de l'intelligence artificielle. Les achats et téléchargements sont assurés par Gumroad."},
+ it:{"nav_cta": "Prendi il libro", "hero_eyebrow": "TTS Clinical Academy", "hero_h1": "Mangia per la longevità.<br><span class=\"em\">300 ricette</span>, zero zucchero, zero glutine.", "hero_sub": "Cibo vero, semplice, per ogni giorno — con una foto per ogni singolo piatto. EPUB&nbsp;+&nbsp;PDF subito, in 11 lingue.", "hero_cta1": "Prendi il libro — 13,99 $", "hero_cta2": "Confronta i libri", "hero_note": "Ora in due volumi — <a href=\"#pricing\">prendili entrambi, 600 ricette, a 20 $ →</a>", "badge2": "Download immediato", "badge3": "Qualsiasi dispositivo", "badge4": "Accesso a vita", "ribbon": "300 ricette", "trust1": "<b>600</b> ricette · 2 volumi", "trust2": "<b>11</b> lingue", "trust3": "Una <b>foto</b> per ogni piatto", "trust4": "<b>Adatto alla keto</b> · carboidrati netti", "trust5": "Pagamento sicuro con <b>Gumroad</b>", "value_eyebrow": "Perché questo libro", "value_h2": "Cibo sano che hai davvero voglia di cucinare.", "value_p": "La maggior parte dei ricettari “sani” si esaurisce dopo una settimana delle stesse bowl. Questa è una cucina completa — dalla colazione al dolce, ogni ricetta senza zucchero né glutine aggiunti, tutte fotografate così sai esattamente cosa stai preparando.", "card1_h3": "Zero zucchero, zero glutine", "card1_p": "Ogni ricetta è pensata senza zucchero né glutine aggiunti fin dall'origine — non adattata, non “ridotta”. La dolcezza viene da eritritolo, stevia e frutto del monaco.", "card2_h3": "Carboidrati netti su ogni pagina", "card2_p": "Un valore approssimativo di carboidrati netti per porzione su ogni ricetta, così chi segue low-carb o keto pianifica con un colpo d'occhio. Unità metriche con tabella di conversione.", "card3_h3": "Una foto per ogni piatto", "card3_p": "Tutte le 300 ricette sono fotografate, così cucini con sicurezza invece di indovinare. Schede pulite e compatte — ingredienti e procedimento affiancati.", "gallery_eyebrow": "Tra le pagine", "gallery_h2": "Piatti veri, fotografia vera.", "cap1": "Colazioni e snack", "cap2": "Pesce e frutti di mare", "cap3": "Pollame", "cap4": "Zuppe e stufati", "cap5": "Verdure e contorni", "cap6": "Dolci senza zucchero", "inside_eyebrow": "Cosa contiene", "inside_h2": "Un anno intero di pasti, organizzato per capitoli.", "in1_b": "Colazioni e snack", "in1_s": "Partenze ricche di proteine e fibre", "in2_b": "Pani e basi low-carb", "in2_s": "Classici a base di mandorla, cocco e semi", "in3_b": "Pizze e tortillas", "in3_s": "Il comfort food, senza frumento", "in4_b": "Uova e omelette", "in4_s": "Basi veloci e proteiche", "in5_b": "Pollame", "in5_s": "Pollo e tacchino, in cento modi", "in6_b": "Manzo, maiale e agnello", "in6_s": "Secondi sostanziosi e sazianti", "in7_b": "Pesce e frutti di mare", "in7_s": "Ricchi di omega-3 e veloci", "in8_b": "Verdure e contorni", "in8_s": "Colore e fibre in ogni piatto", "in9_b": "Zuppe e stufati", "in9_s": "In un'unica pentola, ottimi da preparare in quantità", "in10_b": "Dolci", "in10_s": "Dolci, senza zucchero, sazianti", "in11_b": "Salse, dip e basi", "in11_s": "I mattoni", "deliv_eyebrow": "Come funziona", "deliv_h2": "Dal pagamento ai fornelli in due minuti.", "deliv_p": "Nessuna app, nessun account da gestire, nessuna spedizione. Compri, scarichi, il libro è tuo.", "step1_h3": "Acquista in sicurezza su Gumroad", "step1_p": "Carta o PayPal. Un solo pagamento, 13,99 $ — nessun abbonamento.", "step2_h3": "Scarica all'istante", "step2_p": "Ricevi sia l'EPUB sia il PDF pronto per la stampa nel momento in cui paghi.", "step3_h3": "Leggi su qualsiasi dispositivo", "step3_p": "Telefono, tablet, e-reader o stampato a casa. Tuo per sempre.", "pricing_eyebrow": "Scegli il tuo set", "pricing_h2": "Un volume, o l'intera cucina.", "pricing_p": "Due volumi, 600 ricette, nulla ripetuto — tutte senza zucchero, senza glutine e fotografate. Prendi un singolo volume, o entrambi e risparmia.", "t1_h3": "Volume 1", "t1_sub": "L'originale — 300 ricette", "t1_f1": "300 ricette senza zucchero né glutine", "t1_f2": "Una foto per ogni piatto", "t1_f3": "Carboidrati netti su ogni ricetta", "t1_f4": "EPUB + PDF, subito", "t1_cta": "Prendi il Volume 1", "tb_h3": "Entrambi i volumi", "tb_sub": "La cucina completa — 600 ricette", "tb_save": "Risparmia 7,98 $", "tb_f1": "Tutto del Volume 1 e 2", "tb_f2": "600 ricette, nessuna ripetuta", "tb_f3": "Dalla colazione ai dolci, dai fermentati ai brodi", "tb_f4": "Entrambi i libri, EPUB + PDF", "tb_cta": "Prendili entrambi — 20 $", "tb_badge": "Miglior offerta", "t2_h3": "Volume 2", "t2_sub": "Tutto nuovo — 300 ricette", "t2_f1": "300 ricette del tutto nuove", "t2_f2": "Fermentati, bowl e secondi vegetali", "t2_f3": "Carboidrati netti su ogni ricetta", "t2_f4": "EPUB + PDF, subito", "t2_cta": "Prendi il Volume 2", "pricing_note": "Ogni opzione disponibile in tutte le 11 lingue — scegli la tua qui sotto.", "lang_eyebrow": "Scegli la tua lingua", "lang_h2": "Le stesse ricette, nella lingua della tua cucina.", "lang_p": "Tradotte per chi cucina, non parola per parola da una macchina — unità, ingredienti e procedimento si leggono con naturalezza in ognuna. Entrambi i volumi e il pacchetto sono disponibili in ogni lingua.", "vol2_eyebrow": "Volume 2 · Ora disponibile", "vol2_h2": "300 ricette tutte nuove, nessuna ripetuta.", "vol2_p": "Il Volume 1 ha costruito le fondamenta; il Volume 2 va più a fondo — salute intestinale, piatti vegetali e cottura lenta. La stessa regola senza zucchero né glutine, la stessa foto su ogni pagina.", "v2_1b": "Colazioni", "v2_1s": "35 nuovi piatti del mattino", "v2_2b": "Fermentati e salute intestinale", "v2_2s": "Crauti, sottaceti, contorni fermentati", "v2_3b": "Bowl senza cereali", "v2_3s": "Da preparare in anticipo ed equilibrate", "v2_4b": "Insalate", "v2_4s": "Vivaci e in formato piatto unico", "v2_5b": "Secondi vegetali", "v2_5s": "La verdura al centro", "v2_6b": "Pesce e frutti di mare", "v2_6s": "Ricchi di omega-3", "v2_7b": "Pollame", "v2_7s": "Pollo e tacchino, reinventati", "v2_8b": "Manzo, maiale e agnello", "v2_8s": "Secondi a cottura lenta", "v2_9b": "Zuppe e brodi", "v2_9s": "Ricchi di collagene, ottimi in quantità", "v2_10b": "Snack e dolci", "v2_10s": "Fat bomb e dolci senza zucchero", "vol2_cta": "Prendi il Volume 2 — 13,99 $", "faq_eyebrow": "Buono a sapersi", "faq_h2": "Domande, con risposta.", "q1_q": "Cosa ricevo esattamente?", "q1_a": "Due file: un EPUB adattabile per telefoni, tablet ed e-reader, e un PDF impaginato che rende benissimo a schermo o stampato. Entrambi si scaricano nel momento in cui acquisti.", "q2_q": "Su quali dispositivi funziona?", "q2_a": "Su tutti. L'EPUB si apre in Apple Books, Google Play Books, Kindle (tramite importazione), Kobo e nella maggior parte dei lettori; il PDF si apre ovunque. Nessuna app né account necessari.", "q3_q": "Cosa significa qui “carboidrati netti”?", "q3_a": "Un valore approssimativo di carboidrati netti per porzione, indicato su ogni ricetta, per chi pianifica pasti low-carb o keto. I valori presuppongono gli ingredienti e le quantità esattamente indicati e non sostituiscono un'analisi nutrizionale professionale.", "q4_q": "Le foto sono di cibo vero?", "q4_a": "La fotografia è stata creata con l'assistenza dell'intelligenza artificiale. Ogni ricetta — ingredienti, quantità e procedimento — è completa e scritta per essere cucinata.", "q5_q": "Posso ottenere un rimborso?", "q5_a": "Pagamento e rimborsi sono gestiti da Gumroad secondo la sua politica per gli acquirenti. Se c'è un problema con il tuo file, scrivi dalla tua ricevuta Gumroad e verrà risolto.", "q6_q": "È un consiglio medico o per dimagrire?", "q6_a": "No. La Cucina della Longevità è una guida culinaria con informazioni generali ed educative di TTS Clinical Academy, un editore educativo — non un fornitore di servizi sanitari. Non promette di trattare, prevenire né curare alcunché. Se hai una condizione medica o una restrizione alimentare, consulta il tuo medico o un dietista registrato.", "final_eyebrow": "Inizia stasera", "final_h2": "Una cena che ti fa bene, ed è buona.", "final_p": "600 ricette senza zucchero né glutine in due volumi — fotografate, porzionate e pronte da cucinare. Un solo pagamento, tuo per sempre.", "final_cta1": "Prendi entrambi i volumi — 20 $", "final_cta2": "Solo il Volume 1 — 13,99 $", "final_fine": "EPUB + PDF · download immediato · 11 lingue", "footer_1": "La Cucina della Longevità — 300 ricette senza zucchero né glutine. Pubblicato con il marchio TTS Clinical Academy. © 2026 CAFMAGIL SA. Tutti i diritti riservati.", "footer_2": "TTS Clinical Academy è un editore educativo, non un fornitore di servizi sanitari. Questo libro è solo informazione generale ed educativa e non è un consiglio medico. Le fotografie sono state create con l'assistenza dell'intelligenza artificiale. Acquisti e download sono gestiti da Gumroad."},
+ ja:{"nav_cta": "本を手に入れる", "hero_eyebrow": "TTS Clinical Academy", "hero_h1": "長寿のために食べる。<br><span class=\"em\">300のレシピ</span>、砂糖ゼロ、グルテンゼロ。", "hero_sub": "毎日のための、シンプルな本物の料理 — 一皿ごとに写真つき。EPUB&nbsp;+&nbsp;PDFをすぐに、11言語で。", "hero_cta1": "本を手に入れる — $13.99", "hero_cta2": "2冊を比べる", "hero_note": "ついに2巻に — <a href=\"#pricing\">2冊セットで600レシピ、$20で →</a>", "badge2": "すぐにダウンロード", "badge3": "どんな端末でも", "badge4": "ずっと使える", "ribbon": "300のレシピ", "trust1": "<b>600</b>レシピ · 全2巻", "trust2": "<b>11</b>言語", "trust3": "一皿ごとに<b>写真</b>", "trust4": "<b>ケト対応</b>・正味炭水化物を表示", "trust5": "<b>Gumroad</b>で安全に購入", "value_eyebrow": "この本を選ぶ理由", "value_h2": "本当に作りたくなる、体にいい料理。", "value_p": "たいていの“ヘルシー”なレシピ本は、同じようなボウル料理が一週間で尽きてしまいます。これは一つの完結したキッチンです — 朝食からデザートまで、どのレシピも砂糖とグルテンを加えず、すべて写真つきなので、何を作っているのかひと目でわかります。", "card1_h3": "砂糖ゼロ、グルテンゼロ", "card1_p": "どのレシピも、砂糖やグルテンを加えないことを前提に一から考えています — 後から調整したり“控えめ”にしたものではありません。甘みはエリスリトール、ステビア、羅漢果（モンクフルーツ）から。", "card2_h3": "どのページにも正味炭水化物", "card2_p": "どのレシピにも1人分のおおよその正味炭水化物を記載。低糖質やketoの方がひと目で計画できます。メートル法の単位と換算表つき。", "card3_h3": "一皿ごとに写真", "card3_p": "300のレシピすべてに写真があるので、迷わず自信を持って作れます。すっきりコンパクトなカードで、材料と作り方が並んで見られます。", "gallery_eyebrow": "ページの中身", "gallery_h2": "本物の料理、本物の写真。", "cap1": "朝食とスナック", "cap2": "魚介", "cap3": "鶏肉", "cap4": "スープと煮込み", "cap5": "野菜と副菜", "cap6": "砂糖なしのデザート", "inside_eyebrow": "収録内容", "inside_h2": "1年分の食事を、章ごとに整理。", "in1_b": "朝食とスナック", "in1_s": "たんぱく質と食物繊維たっぷりの一日の始まり", "in2_b": "パンと低糖質ベース", "in2_s": "アーモンド・ココナッツ・種の定番", "in3_b": "ピザとトルティーヤ", "in3_s": "小麦なしのごちそう", "in4_b": "卵とオムレツ", "in4_s": "手早く作れる高たんぱくの定番", "in5_b": "鶏肉", "in5_s": "鶏もも・胸も七面鳥も、百通り", "in6_b": "牛・豚・ラム", "in6_s": "食べごたえのある満足のメイン", "in7_b": "魚介", "in7_s": "オメガ3が豊富で手早い", "in8_b": "野菜と副菜", "in8_s": "どの皿にも彩りと食物繊維", "in9_b": "スープと煮込み", "in9_s": "一つの鍋で、作り置きにも", "in10_b": "デザート", "in10_s": "甘くて、砂糖なしで、満足", "in11_b": "ソース・ディップ・基本", "in11_s": "料理の土台", "deliv_eyebrow": "仕組み", "deliv_h2": "購入から調理まで2分。", "deliv_p": "アプリも、管理するアカウントも、配送もなし。買って、ダウンロードすれば、本はあなたのものです。", "step1_h3": "Gumroadで安全に購入", "step1_p": "カードまたはPayPal。1回のお支払い、$13.99 — サブスクなし。", "step2_h3": "すぐにダウンロード", "step2_p": "お支払いと同時に、EPUBと印刷用PDFの両方が手に入ります。", "step3_h3": "どんな端末でも読める", "step3_p": "スマホ、タブレット、電子書籍リーダー、または自宅で印刷。一生あなたのもの。", "pricing_eyebrow": "セットを選ぶ", "pricing_h2": "1巻だけでも、キッチンまるごとでも。", "pricing_p": "全2巻、600レシピ、重複なし — すべて砂糖なし、グルテンなし、写真つき。1巻だけでも、2冊そろえてお得にでも。", "t1_h3": "第1巻", "t1_sub": "オリジナル — 300レシピ", "t1_f1": "砂糖・グルテンなしの300レシピ", "t1_f2": "一皿ごとに写真", "t1_f3": "全レシピに正味炭水化物", "t1_f4": "EPUB + PDF、すぐに", "t1_cta": "第1巻を手に入れる", "tb_h3": "2冊セット", "tb_sub": "完全なキッチン — 600レシピ", "tb_save": "$7.98おトク", "tb_f1": "第1巻と第2巻のすべて", "tb_f2": "600レシピ、重複なし", "tb_f3": "朝食からデザート、発酵食からだしまで", "tb_f4": "2冊とも、EPUB + PDF", "tb_cta": "2冊セットで — $20", "tb_badge": "一番お得", "t2_h3": "第2巻", "t2_sub": "すべて新作 — 300レシピ", "t2_f1": "まったく新しい300レシピ", "t2_f2": "発酵食、ボウル、野菜中心のメイン", "t2_f3": "全レシピに正味炭水化物", "t2_f4": "EPUB + PDF、すぐに", "t2_cta": "第2巻を手に入れる", "pricing_note": "すべての選択肢が11言語で利用可能 — 下からお選びください。", "lang_eyebrow": "言語を選ぶ", "lang_h2": "同じレシピを、あなたのキッチンの言葉で。", "lang_p": "機械が一語ずつ置き換えたのではなく、料理する人のために翻訳 — 単位も材料も作り方も、どの言語でも自然に読めます。両巻もセットも、すべての言語でご用意。", "vol2_eyebrow": "第2巻 · 発売中", "vol2_h2": "すべて新作の300レシピ、重複なし。", "vol2_p": "第1巻が土台を築き、第2巻はさらに深く — 腸の健康、野菜中心の皿、そして低温調理。同じ砂糖なし・グルテンなしのルール、同じく全ページに写真。", "v2_1b": "朝食", "v2_1s": "35の新しい朝の皿", "v2_2b": "発酵食と腸の健康", "v2_2s": "ザワークラウト、ピクルス、発酵副菜", "v2_3b": "穀物なしのボウル", "v2_3s": "作り置きできてバランスよく", "v2_4b": "サラダ", "v2_4s": "鮮やかで主役になる量", "v2_5b": "野菜中心のメイン", "v2_5s": "野菜を主役に", "v2_6b": "魚介", "v2_6s": "オメガ3が豊富", "v2_7b": "鶏肉", "v2_7s": "鶏肉と七面鳥を新しく", "v2_8b": "牛・豚・ラム", "v2_8s": "じっくり低温のメイン", "v2_9b": "スープとだし", "v2_9s": "コラーゲン豊富、作り置きにも", "v2_10b": "スナックとデザート", "v2_10s": "ファットボムと砂糖なしのスイーツ", "vol2_cta": "第2巻を手に入れる — $13.99", "faq_eyebrow": "知っておきたいこと", "faq_h2": "よくある質問。", "q1_q": "実際に何が届きますか？", "q1_a": "ファイルは2つ。スマホ・タブレット・電子書籍リーダー向けのリフロー型EPUBと、画面でも印刷でも美しいデザイン済みPDFです。どちらも購入と同時にダウンロードできます。", "q2_q": "どの端末で使えますか？", "q2_a": "どの端末でも。EPUBはApple Books、Google Play Books、Kindle（インポート経由）、Kobo、ほとんどのリーダーで開けます。PDFはどこでも開けます。アプリもアカウントも不要です。", "q3_q": "ここでの“正味炭水化物”とは？", "q3_a": "各レシピに記載した、1人分のおおよその正味炭水化物の値で、低糖質やketoの食事を計画する読者のためのものです。値は記載どおりの材料と分量を前提としており、専門的な栄養分析に代わるものではありません。", "q4_q": "写真は本物の料理ですか？", "q4_a": "写真は人工知能の助けを借りて作成されました。どのレシピも — 材料、分量、作り方 — すべて完結しており、実際に調理できるように書かれています。", "q5_q": "返金はできますか？", "q5_a": "購入と返金は、Gumroadがその購入者ポリシーに従って対応します。ファイルに問題がある場合は、Gumroadの領収書から連絡すれば解決されます。", "q6_q": "これは医療や減量のアドバイスですか？", "q6_a": "いいえ。長寿のキッチンは、教育系出版社であるTTS Clinical Academyによる一般的・教育的な情報を含む料理ガイドであり、医療提供者ではありません。何かを治療・予防・治癒すると約束するものではありません。持病や食事制限がある場合は、医師または登録栄養士にご相談ください。", "final_eyebrow": "今夜から始める", "final_h2": "体にいいのに、ちゃんとおいしい夕食。", "final_p": "2巻にわたる600の砂糖なし・グルテンなしレシピ — 写真つき、分量つき、すぐ作れる。1回のお支払いで、一生あなたのもの。", "final_cta1": "2冊セットで — $20", "final_cta2": "第1巻だけ — $13.99", "final_fine": "EPUB + PDF · すぐにダウンロード · 11言語", "footer_1": "長寿のキッチン — 砂糖・グルテンなしの300レシピ。TTS Clinical Academyインプリントより刊行。© 2026 CAFMAGIL SA. 無断転載を禁じます。", "footer_2": "TTS Clinical Academyは教育系出版社であり、医療提供者ではありません。本書は一般的な情報と教育のみを目的としており、医療上のアドバイスではありません。写真は人工知能の助けを借りて作成されました。購入とダウンロードはGumroadが行います。"},
+ zh:{"nav_cta": "获取本书", "hero_eyebrow": "TTS Clinical Academy", "hero_h1": "为长寿而吃。<br><span class=\"em\">300 道食谱</span>，零糖，零麸质。", "hero_sub": "真材实料，做法简单，天天都能做 — 每道菜都配一张照片。即时获取 EPUB&nbsp;+&nbsp;PDF，共 11 种语言。", "hero_cta1": "获取本书 — $13.99", "hero_cta2": "对比两册", "hero_note": "现已出两册 — <a href=\"#pricing\">两册一起拿，600 道食谱，仅 $20 →</a>", "badge2": "即时下载", "badge3": "任何设备", "badge4": "终身可用", "ribbon": "300 道食谱", "trust1": "<b>600</b> 道食谱 · 共 2 册", "trust2": "<b>11</b> 种语言", "trust3": "每道菜都有<b>照片</b>", "trust4": "<b>适合生酮</b>·标注净碳水", "trust5": "通过 <b>Gumroad</b> 安全结账", "value_eyebrow": "为什么选这本书", "value_h2": "真正让你想下厨的健康美食。", "value_p": "大多数“健康”食谱书，做上一周同样的沙拉碗就没招了。这是一整座厨房 — 从早餐到甜点，每道食谱都不加糖、不含麸质，而且每道都有照片，让你清楚知道自己在做什么。", "card1_h3": "零糖，零麸质", "card1_p": "每道食谱都从一开始就不加糖、不含麸质 — 不是改良，也不是“减量”。甜味来自赤藓糖醇、甜菊糖和罗汉果。", "card2_h3": "每一页都有净碳水", "card2_p": "每道食谱都标注每份的大致净碳水，让低碳和 keto 人群一眼就能规划。采用公制单位并附换算表。", "card3_h3": "每道菜都有照片", "card3_p": "全部 300 道食谱都有照片，让你下厨时胸有成竹，不用靠猜。版面清爽紧凑 — 食材与做法并排呈现。", "gallery_eyebrow": "翻开书页", "gallery_h2": "真实的菜肴，真实的摄影。", "cap1": "早餐与小食", "cap2": "鱼与海鲜", "cap3": "禽肉", "cap4": "汤与炖菜", "cap5": "蔬菜与配菜", "cap6": "无糖甜点", "inside_eyebrow": "内容一览", "inside_h2": "整整一年的餐食，按章节编排。", "in1_b": "早餐与小食", "in1_s": "高蛋白、高纤维的一天开端", "in2_b": "面包与低碳基底", "in2_s": "杏仁、椰子与各类种子的主力", "in3_b": "披萨与玉米饼", "in3_s": "没有小麦的慰藉美食", "in4_b": "蛋与欧姆蛋", "in4_s": "快手高蛋白的主心骨", "in5_b": "禽肉", "in5_s": "鸡肉与火鸡，百变做法", "in6_b": "牛、猪与羊肉", "in6_s": "扎实又满足的主菜", "in7_b": "鱼与海鲜", "in7_s": "富含欧米伽-3，快手上桌", "in8_b": "蔬菜与配菜", "in8_s": "每盘都有色彩与纤维", "in9_b": "汤与炖菜", "in9_s": "一锅出，适合批量做", "in10_b": "甜点", "in10_s": "香甜、无糖、满足", "in11_b": "酱料、蘸酱与基础", "in11_s": "料理的基石", "deliv_eyebrow": "如何操作", "deliv_h2": "从结账到下厨，只要两分钟。", "deliv_p": "无需应用、无需管理账户、无需等快递。你付款、你下载，书就是你的了。", "step1_h3": "在 Gumroad 安全购买", "step1_p": "银行卡或 PayPal。一次付款，$13.99 — 无订阅。", "step2_h3": "即时下载", "step2_p": "付款的那一刻，同时获得 EPUB 和可直接打印的 PDF。", "step3_h3": "任何设备都能读", "step3_p": "手机、平板、电子阅读器，或在家打印。终身属于你。", "pricing_eyebrow": "选择你的套装", "pricing_h2": "一册，或是整座厨房。", "pricing_p": "两册，600 道食谱，绝不重复 — 全部无糖、无麸质并配照片。可只买一册，也可两册一起买更省。", "t1_h3": "第 1 册", "t1_sub": "原版 — 300 道食谱", "t1_f1": "300 道无糖、无麸质食谱", "t1_f2": "每道菜都有照片", "t1_f3": "每道食谱都标注净碳水", "t1_f4": "EPUB + PDF，即时", "t1_cta": "获取第 1 册", "tb_h3": "两册合购", "tb_sub": "完整的厨房 — 600 道食谱", "tb_save": "省 $7.98", "tb_f1": "第 1 册与第 2 册的全部内容", "tb_f2": "600 道食谱，绝不重复", "tb_f3": "从早餐到甜点，从发酵到高汤", "tb_f4": "两本书，EPUB + PDF", "tb_cta": "两册一起拿 — $20", "tb_badge": "最划算", "t2_h3": "第 2 册", "t2_sub": "全新内容 — 300 道食谱", "t2_f1": "300 道全新食谱", "t2_f2": "发酵食、谷物碗与以蔬菜为主的主菜", "t2_f3": "每道食谱都标注净碳水", "t2_f4": "EPUB + PDF，即时", "t2_cta": "获取第 2 册", "pricing_note": "所有选项均提供 11 种语言 — 请在下方选择你的语言。", "lang_eyebrow": "选择你的语言", "lang_h2": "同样的食谱，用你厨房的语言。", "lang_p": "为下厨的人而译，而非机器逐字翻译 — 单位、食材与做法在每种语言里都读来自然。两册与套装均提供所有语言版本。", "vol2_eyebrow": "第 2 册 · 现已上市", "vol2_h2": "300 道全新食谱，绝不重复。", "vol2_p": "第 1 册打下基础，第 2 册更进一步 — 肠道健康、以蔬菜为主的料理和慢炖。同样无糖、无麸质，同样每页都有照片。", "v2_1b": "早餐", "v2_1s": "35 道全新的早晨菜", "v2_2b": "发酵与肠道健康", "v2_2s": "酸菜、腌菜、发酵配菜", "v2_3b": "无谷物碗", "v2_3s": "可提前备好、营养均衡", "v2_4b": "沙拉", "v2_4s": "清爽且分量当主菜", "v2_5b": "以蔬菜为主的主菜", "v2_5s": "让蔬菜当主角", "v2_6b": "鱼与海鲜", "v2_6s": "富含欧米伽-3", "v2_7b": "禽肉", "v2_7s": "鸡肉与火鸡，焕然一新", "v2_8b": "牛、猪与羊肉", "v2_8s": "低温慢炖的主菜", "v2_9b": "汤与高汤", "v2_9s": "富含胶原，适合批量做", "v2_10b": "小食与甜点", "v2_10s": "脂肪炸弹与无糖甜品", "vol2_cta": "获取第 2 册 — $13.99", "faq_eyebrow": "值得了解", "faq_h2": "常见问题解答。", "q1_q": "我到底会收到什么？", "q1_a": "两个文件：一份适配手机、平板和电子阅读器的可重排 EPUB，以及一份排版精美、在屏幕上和打印出来都好看的 PDF。两者都在你购买的那一刻下载。", "q2_q": "支持哪些设备？", "q2_a": "全都支持。EPUB 可在 Apple Books、Google Play Books、Kindle（通过导入）、Kobo 及大多数阅读器中打开；PDF 则在任何地方都能打开。无需应用或账户。", "q3_q": "这里说的“净碳水”是什么意思？", "q3_a": "每道食谱标注的每份大致净碳水数值，供规划低碳或 keto 餐食的读者参考。数值以所列的准确食材和分量为前提，不能替代专业的营养分析。", "q4_q": "照片是真实的食物吗？", "q4_a": "这些摄影作品是在人工智能的协助下创作的。每道食谱 — 食材、分量和做法 — 都完整齐备，是为实际烹饪而写的。", "q5_q": "我可以退款吗？", "q5_a": "结账与退款由 Gumroad 依据其买家政策处理。若你的文件有任何问题，可通过你的 Gumroad 收据联系，问题会得到解决。", "q6_q": "这是医疗或减肥建议吗？", "q6_a": "不是。长寿厨房是一本烹饪指南，提供来自 TTS Clinical Academy（一家教育类出版机构，而非医疗服务提供者）的一般性教育信息。它不承诺治疗、预防或治愈任何疾病。如果你有疾病或饮食限制，请咨询你的医生或注册营养师。", "final_eyebrow": "今晚就开始", "final_h2": "对身体好，也好吃的晚餐。", "final_p": "两册共 600 道无糖、无麸质食谱 — 配照片、标分量、随时可做。一次付款，终身属于你。", "final_cta1": "两册一起拿 — $20", "final_cta2": "只要第 1 册 — $13.99", "final_fine": "EPUB + PDF · 即时下载 · 11 种语言", "footer_1": "长寿厨房 — 300 道无糖、无麸质食谱。以 TTS Clinical Academy 品牌出版。© 2026 CAFMAGIL SA。保留所有权利。", "footer_2": "TTS Clinical Academy 是一家教育类出版机构，而非医疗服务提供者。本书仅供一般信息与教育之用，并非医疗建议。书中照片是在人工智能的协助下创作的。购买与下载由 Gumroad 完成。"},
+ ru:{"nav_cta": "Получить книгу", "hero_eyebrow": "TTS Clinical Academy", "hero_h1": "Ешьте ради долголетия.<br><span class=\"em\">300 рецептов</span>, ноль сахара, ноль глютена.", "hero_sub": "Настоящая еда, приготовленная просто, на каждый день — с фотографией к каждому блюду. EPUB&nbsp;+&nbsp;PDF сразу, на 11 языках.", "hero_cta1": "Получить книгу — $13.99", "hero_cta2": "Сравнить книги", "hero_note": "Теперь в двух томах — <a href=\"#pricing\">возьмите оба, 600 рецептов, за $20 →</a>", "badge2": "Мгновенная загрузка", "badge3": "Любое устройство", "badge4": "Доступ навсегда", "ribbon": "300 рецептов", "trust1": "<b>600</b> рецептов · 2 тома", "trust2": "<b>11</b> языков", "trust3": "<b>Фото</b> к каждому блюду", "trust4": "<b>Подходит для кето</b> · чистые углеводы", "trust5": "Безопасная оплата через <b>Gumroad</b>", "value_eyebrow": "Почему эта книга", "value_h2": "Здоровая еда, которую действительно хочется готовить.", "value_p": "Большинство “здоровых” кулинарных книг выдыхаются после недели одинаковых боулов. Здесь — полноценная кухня: от завтраков до десертов, каждый рецепт без добавленного сахара и глютена, и все они сфотографированы, так что вы точно знаете, что готовите.", "card1_h3": "Ноль сахара, ноль глютена", "card1_p": "Каждый рецепт с самого начала задуман без добавленного сахара и глютена — не адаптирован и не “облегчён”. Сладость даёт эритрит, стевия и архат (монашеский фрукт).", "card2_h3": "Чистые углеводы на каждой странице", "card2_p": "Примерное количество чистых углеводов на порцию в каждом рецепте, чтобы приверженцы low-carb и keto могли планировать с первого взгляда. Метрические единицы с таблицей перевода.", "card3_h3": "Фото к каждому блюду", "card3_p": "Все 300 рецептов сфотографированы, так что вы готовите уверенно, а не наугад. Аккуратные компактные карточки — ингредиенты и способ приготовления рядом.", "gallery_eyebrow": "Загляните внутрь", "gallery_h2": "Настоящие блюда, настоящая съёмка.", "cap1": "Завтраки и перекусы", "cap2": "Рыба и морепродукты", "cap3": "Птица", "cap4": "Супы и рагу", "cap5": "Овощи и гарниры", "cap6": "Десерты без сахара", "inside_eyebrow": "Что внутри", "inside_h2": "Целый год блюд, разложенный по главам.", "in1_b": "Завтраки и перекусы", "in1_s": "Начало дня с упором на белок и клетчатку", "in2_b": "Хлеб и низкоуглеводные основы", "in2_s": "Миндаль, кокос и семена как база", "in3_b": "Пиццы и тортильи", "in3_s": "Любимая еда, но без пшеницы", "in4_b": "Яйца и омлеты", "in4_s": "Быстрые высокобелковые опоры", "in5_b": "Птица", "in5_s": "Курица и индейка на сотню ладов", "in6_b": "Говядина, свинина и баранина", "in6_s": "Сытные, основательные вторые блюда", "in7_b": "Рыба и морепродукты", "in7_s": "Богаты омега-3 и готовятся быстро", "in8_b": "Овощи и гарниры", "in8_s": "Цвет и клетчатка в каждой тарелке", "in9_b": "Супы и рагу", "in9_s": "В одной кастрюле, удобно готовить впрок", "in10_b": "Десерты", "in10_s": "Сладкие, без сахара, сытные", "in11_b": "Соусы, дипы и основы", "in11_s": "Строительные блоки", "deliv_eyebrow": "Как это работает", "deliv_h2": "От оплаты до готовки — две минуты.", "deliv_p": "Без приложения, без аккаунта, без доставки. Вы покупаете, скачиваете — и книга ваша.", "step1_h3": "Безопасная покупка на Gumroad", "step1_p": "Карта или PayPal. Один платёж, $13.99 — без подписки.", "step2_h3": "Мгновенная загрузка", "step2_p": "Вы получаете и EPUB, и готовый к печати PDF в тот же миг, когда оплачиваете.", "step3_h3": "Читайте на любом устройстве", "step3_p": "Телефон, планшет, электронная книга или печать дома. Ваше навсегда.", "pricing_eyebrow": "Выберите свой набор", "pricing_h2": "Один том или вся кухня целиком.", "pricing_p": "Два тома, 600 рецептов, ничего не повторяется — все без сахара, без глютена и с фотографиями. Возьмите один том или оба и сэкономьте.", "t1_h3": "Том 1", "t1_sub": "Оригинал — 300 рецептов", "t1_f1": "300 рецептов без сахара и глютена", "t1_f2": "Фото к каждому блюду", "t1_f3": "Чистые углеводы в каждом рецепте", "t1_f4": "EPUB + PDF, сразу", "t1_cta": "Получить Том 1", "tb_h3": "Оба тома", "tb_sub": "Кухня целиком — 600 рецептов", "tb_save": "Экономия $7.98", "tb_f1": "Всё из Тома 1 и 2", "tb_f2": "600 рецептов, ни одного повтора", "tb_f3": "От завтраков до десертов, от ферментов до бульонов", "tb_f4": "Обе книги, EPUB + PDF", "tb_cta": "Взять оба — $20", "tb_badge": "Лучшая цена", "t2_h3": "Том 2", "t2_sub": "Всё новое — 300 рецептов", "t2_f1": "300 совершенно новых рецептов", "t2_f2": "Ферменты, боулы и блюда на основе овощей", "t2_f3": "Чистые углеводы в каждом рецепте", "t2_f4": "EPUB + PDF, сразу", "t2_cta": "Получить Том 2", "pricing_note": "Любой вариант доступен на всех 11 языках — выберите свой ниже.", "lang_eyebrow": "Выберите язык", "lang_h2": "Те же рецепты — на языке вашей кухни.", "lang_p": "Переведено для тех, кто готовит, а не машинно слово в слово — единицы, ингредиенты и способ приготовления читаются естественно на каждом языке. Оба тома и комплект выходят на всех языках.", "vol2_eyebrow": "Том 2 · Уже доступен", "vol2_h2": "300 совершенно новых рецептов, ни одного повтора.", "vol2_p": "Том 1 заложил основу; Том 2 идёт глубже — здоровье кишечника, блюда на основе овощей и медленное томление. То же правило без сахара и глютена, та же фотография на каждой странице.", "v2_1b": "Завтраки", "v2_1s": "35 новых утренних блюд", "v2_2b": "Ферменты и здоровье кишечника", "v2_2s": "Квашения, соленья, ферментированные гарниры", "v2_3b": "Боулы без злаков", "v2_3s": "Готовятся заранее и сбалансированы", "v2_4b": "Салаты", "v2_4s": "Яркие и размером с основное блюдо", "v2_5b": "Блюда на основе овощей", "v2_5s": "Овощи в центре", "v2_6b": "Рыба и морепродукты", "v2_6s": "Богаты омега-3", "v2_7b": "Птица", "v2_7s": "Курица и индейка по-новому", "v2_8b": "Говядина, свинина и баранина", "v2_8s": "Вторые блюда долгого томления", "v2_9b": "Супы и бульоны", "v2_9s": "Богаты коллагеном, удобно готовить впрок", "v2_10b": "Перекусы и десерты", "v2_10s": "Жировые бомбочки и сладости без сахара", "vol2_cta": "Получить Том 2 — $13.99", "faq_eyebrow": "Полезно знать", "faq_h2": "Вопросы и ответы.", "q1_q": "Что именно я получу?", "q1_a": "Два файла: перетекающий EPUB для телефонов, планшетов и электронных книг и свёрстанный PDF, который отлично смотрится на экране и в печати. Оба скачиваются в момент покупки.", "q2_q": "На каких устройствах это работает?", "q2_a": "На любых. EPUB открывается в Apple Books, Google Play Books, Kindle (через импорт), Kobo и большинстве читалок; PDF открывается где угодно. Приложение или аккаунт не нужны.", "q3_q": "Что здесь значит “чистые углеводы”?", "q3_a": "Примерное количество чистых углеводов на порцию, указанное в каждом рецепте, для читателей, планирующих питание low-carb или keto. Значения исходят из точно указанных ингредиентов и количеств и не заменяют профессиональный анализ питательности.", "q4_q": "На фото настоящая еда?", "q4_a": "Фотографии созданы с помощью искусственного интеллекта. Каждый рецепт — ингредиенты, количества и способ приготовления — полон и написан так, чтобы по нему можно было готовить.", "q5_q": "Можно ли вернуть деньги?", "q5_a": "Оплату и возвраты обрабатывает Gumroad по своей политике для покупателей. Если с вашим файлом что-то не так, напишите через чек Gumroad — вопрос решат.", "q6_q": "Это медицинский совет или совет по похудению?", "q6_a": "Нет. Кухня долголетия — это кулинарное руководство с общей образовательной информацией от TTS Clinical Academy, образовательного издательства, а не поставщика медицинских услуг. Оно не обещает что-либо лечить, предотвращать или излечивать. Если у вас есть заболевание или ограничения в питании, проконсультируйтесь с врачом или дипломированным диетологом.", "final_eyebrow": "Начните сегодня вечером", "final_h2": "Ужин, который полезен — и вкусен.", "final_p": "600 рецептов без сахара и глютена в двух томах — с фотографиями, порциями и готовые к приготовлению. Один платёж, ваше навсегда.", "final_cta1": "Взять оба тома — $20", "final_cta2": "Только Том 1 — $13.99", "final_fine": "EPUB + PDF · мгновенная загрузка · 11 языков", "footer_1": "Кухня долголетия — 300 рецептов без сахара и глютена. Издано под импринтом TTS Clinical Academy. © 2026 CAFMAGIL SA. Все права защищены.", "footer_2": "TTS Clinical Academy — образовательное издательство, а не поставщик медицинских услуг. Эта книга предназначена только для общего сведения и образования и не является медицинским советом. Фотографии созданы с помощью искусственного интеллекта. Покупки и загрузки выполняет Gumroad."},
+ no:{"nav_cta": "Få boken", "hero_eyebrow": "TTS Clinical Academy", "hero_h1": "Spis for et langt liv.<br><span class=\"em\">300 oppskrifter</span>, null sukker, null gluten.", "hero_sub": "Ekte mat, gjort enkelt, til hver dag — med et bilde av hver eneste rett. EPUB&nbsp;+&nbsp;PDF med en gang, på 11 språk.", "hero_cta1": "Få boken — 13,99 $", "hero_cta2": "Sammenlign bøkene", "hero_note": "Nå i to bind — <a href=\"#pricing\">ta begge, 600 oppskrifter, for 20 $ →</a>", "badge2": "Last ned med en gang", "badge3": "Alle enheter", "badge4": "Livsvarig tilgang", "ribbon": "300 oppskrifter", "trust1": "<b>600</b> oppskrifter · 2 bind", "trust2": "<b>11</b> språk", "trust3": "Et <b>bilde</b> av hver rett", "trust4": "<b>Keto-vennlig</b> · netto karbohydrater", "trust5": "Trygg betaling via <b>Gumroad</b>", "value_eyebrow": "Hvorfor denne boken", "value_h2": "Sunn mat du faktisk har lyst til å lage.", "value_p": "De fleste “sunne” kokebøker går tomme etter en uke med de samme bollene. Dette er et helt kjøkken — fra frokost til dessert, hver oppskrift uten tilsatt sukker og gluten, og alle fotografert slik at du vet nøyaktig hva du lager.", "card1_h3": "Null sukker, null gluten", "card1_p": "Hver oppskrift er tenkt uten tilsatt sukker eller gluten helt fra bunnen — ikke tilpasset, ikke “redusert”. Sødmen kommer fra erytritol, stevia og munkefrukt.", "card2_h3": "Netto karbohydrater på hver side", "card2_p": "Et omtrentlig tall for netto karbohydrater per porsjon i hver oppskrift, så de som spiser lavkarbo og keto kan planlegge med et blikk. Metriske enheter med omregningstabell.", "card3_h3": "Et bilde av hver rett", "card3_p": "Alle 300 oppskriftene er fotografert, så du lager mat med trygghet i stedet for å gjette. Rene, kompakte kort — ingredienser og fremgangsmåte side om side.", "gallery_eyebrow": "Inne i boken", "gallery_h2": "Ekte retter, ekte foto.", "cap1": "Frokost og snacks", "cap2": "Fisk og sjømat", "cap3": "Fjærfe", "cap4": "Supper og gryter", "cap5": "Grønnsaker og tilbehør", "cap6": "Sukkerfrie desserter", "inside_eyebrow": "Hva som er inni", "inside_h2": "Et helt år med måltider, ordnet etter kapittel.", "in1_b": "Frokost og snacks", "in1_s": "Starter rike på protein og fiber", "in2_b": "Brød og lavkarbo-baser", "in2_s": "Faste favoritter av mandel, kokos og frø", "in3_b": "Pizza og tortillas", "in3_s": "Kos, uten hveten", "in4_b": "Egg og omeletter", "in4_s": "Raske, proteinrike holdepunkter", "in5_b": "Fjærfe", "in5_s": "Kylling og kalkun, på hundre måter", "in6_b": "Storfe, svin og lam", "in6_s": "Solide, mettende hovedretter", "in7_b": "Fisk og sjømat", "in7_s": "Rik på omega-3 og rask", "in8_b": "Grønnsaker og tilbehør", "in8_s": "Farge og fiber på hver tallerken", "in9_b": "Supper og gryter", "in9_s": "Ett-grytes, fin å lage i store porsjoner", "in10_b": "Desserter", "in10_s": "Søte, sukkerfrie, mettende", "in11_b": "Sauser, dipp og det grunnleggende", "in11_s": "Byggeklossene", "deliv_eyebrow": "Slik fungerer det", "deliv_h2": "Fra betaling til matlaging på to minutter.", "deliv_p": "Ingen app, ingen konto å styre med, ingen frakt. Du kjøper, du laster ned, boken er din.", "step1_h3": "Kjøp trygt på Gumroad", "step1_p": "Kort eller PayPal. Én betaling, 13,99 $ — ingen abonnement.", "step2_h3": "Last ned med en gang", "step2_p": "Du får både EPUB og den trykkeklare PDF-en i det øyeblikket du betaler.", "step3_h3": "Les på alle enheter", "step3_p": "Telefon, nettbrett, lesebrett eller skrevet ut hjemme. Ditt for livet.", "pricing_eyebrow": "Velg settet ditt", "pricing_h2": "Ett bind, eller hele kjøkkenet.", "pricing_p": "To bind, 600 oppskrifter, ingenting gjentatt — alle sukkerfrie, glutenfrie og fotografert. Ta ett enkelt bind, eller begge og spar.", "t1_h3": "Bind 1", "t1_sub": "Originalen — 300 oppskrifter", "t1_f1": "300 sukkerfrie, glutenfrie oppskrifter", "t1_f2": "Et bilde av hver rett", "t1_f3": "Netto karbohydrater i hver oppskrift", "t1_f4": "EPUB + PDF, med en gang", "t1_cta": "Få Bind 1", "tb_h3": "Begge bind", "tb_sub": "Det komplette kjøkkenet — 600 oppskrifter", "tb_save": "Spar 7,98 $", "tb_f1": "Alt i Bind 1 og 2", "tb_f2": "600 oppskrifter, ingen gjentatt", "tb_f3": "Fra frokost til dessert, fra fermentering til kraft", "tb_f4": "Begge bøkene, EPUB + PDF", "tb_cta": "Ta begge — 20 $", "tb_badge": "Beste kjøp", "t2_h3": "Bind 2", "t2_sub": "Helt nytt — 300 oppskrifter", "t2_f1": "300 helt nye oppskrifter", "t2_f2": "Fermentering, boller og grønnsaksbaserte hovedretter", "t2_f3": "Netto karbohydrater i hver oppskrift", "t2_f4": "EPUB + PDF, med en gang", "t2_cta": "Få Bind 2", "pricing_note": "Alle valg finnes på alle 11 språk — velg ditt nedenfor.", "lang_eyebrow": "Velg språket ditt", "lang_h2": "De samme oppskriftene, på kjøkkenets eget språk.", "lang_p": "Oversatt for dem som lager mat, ikke maskinelt ord for ord — enheter, ingredienser og fremgangsmåte leses naturlig på hvert språk. Begge bind og pakken finnes på alle språk.", "vol2_eyebrow": "Bind 2 · Nå tilgjengelig", "vol2_h2": "300 helt nye oppskrifter, ingen gjentatt.", "vol2_p": "Bind 1 la grunnmuren; Bind 2 går dypere — tarmhelse, grønnsaksbaserte retter og langsom koking. Samme regel uten sukker og gluten, samme bilde på hver side.", "v2_1b": "Frokost", "v2_1s": "35 nye morgenretter", "v2_2b": "Fermentering og tarmhelse", "v2_2s": "Surkål, pickles, fermentert tilbehør", "v2_3b": "Kornfrie boller", "v2_3s": "Klar på forhånd og balansert", "v2_4b": "Salater", "v2_4s": "Friske og i hovedrett-størrelse", "v2_5b": "Grønnsaksbaserte hovedretter", "v2_5s": "Grønnsaken i sentrum", "v2_6b": "Fisk og sjømat", "v2_6s": "Rik på omega-3", "v2_7b": "Fjærfe", "v2_7s": "Kylling og kalkun, gjenoppfunnet", "v2_8b": "Storfe, svin og lam", "v2_8s": "Hovedretter kokt lavt og lenge", "v2_9b": "Supper og kraft", "v2_9s": "Rik på kollagen, fin i store porsjoner", "v2_10b": "Snacks og desserter", "v2_10s": "Fettbomber og sukkerfrie søtsaker", "vol2_cta": "Få Bind 2 — 13,99 $", "faq_eyebrow": "Greit å vite", "faq_h2": "Spørsmål, besvart.", "q1_q": "Hva får jeg egentlig?", "q1_a": "To filer: en flytende EPUB for telefoner, nettbrett og lesebrett, og en formgitt PDF som ser flott ut på skjerm eller i trykk. Begge lastes ned i det øyeblikket du kjøper.", "q2_q": "Hvilke enheter fungerer den på?", "q2_a": "Alle sammen. EPUB-en åpnes i Apple Books, Google Play Books, Kindle (via import), Kobo og de fleste lesere; PDF-en åpnes overalt. Ingen app eller konto kreves.", "q3_q": "Hva betyr “netto karbohydrater” her?", "q3_a": "Et omtrentlig tall for netto karbohydrater per porsjon, oppgitt i hver oppskrift, for lesere som planlegger lavkarbo- eller keto-måltider. Tallene forutsetter de nøyaktige ingrediensene og mengdene som er oppgitt, og erstatter ikke en profesjonell næringsanalyse.", "q4_q": "Er bildene ekte mat?", "q4_a": "Fotografiet ble laget med hjelp av kunstig intelligens. Hver oppskrift — ingredienser, mengder og fremgangsmåte — er komplett og skrevet for å lages.", "q5_q": "Kan jeg få refusjon?", "q5_a": "Kjøp og refusjoner håndteres av Gumroad etter deres kjøperpolicy. Hvis det er noe galt med filen din, ta kontakt via Gumroad-kvitteringen, så ordnes det.", "q6_q": "Er dette medisinske eller slankeråd?", "q6_a": "Nei. Lengre Livs Kjøkken er en kulinarisk guide med generell, opplysende informasjon fra TTS Clinical Academy, et utdanningsforlag — ikke en helsetjenesteyter. Den lover ikke å behandle, forebygge eller kurere noe. Har du en medisinsk tilstand eller en kostholdsbegrensning, snakk med legen din eller en autorisert klinisk ernæringsfysiolog.", "final_eyebrow": "Start i kveld", "final_h2": "En middag som er god for deg, og god.", "final_p": "600 sukkerfrie, glutenfrie oppskrifter over to bind — fotografert, porsjonert og klare til å lages. Én betaling, ditt for livet.", "final_cta1": "Ta begge bind — 20 $", "final_cta2": "Bare Bind 1 — 13,99 $", "final_fine": "EPUB + PDF · nedlasting med en gang · 11 språk", "footer_1": "Lengre Livs Kjøkken — 300 sukkerfrie, glutenfrie oppskrifter. Utgitt under TTS Clinical Academy-navnet. © 2026 CAFMAGIL SA. Med enerett.", "footer_2": "TTS Clinical Academy er et utdanningsforlag, ikke en helsetjenesteyter. Denne boken er kun til generell informasjon og opplysning og er ikke medisinske råd. Fotografiene ble laget med hjelp av kunstig intelligens. Kjøp og nedlastinger håndteres av Gumroad."},
+ sv:{"nav_cta": "Hämta boken", "hero_eyebrow": "TTS Clinical Academy", "hero_h1": "Ät för ett långt liv.<br><span class=\"em\">300 recept</span>, noll socker, noll gluten.", "hero_sub": "Riktig mat, enkelt gjord, för varje dag — med ett foto på varje enskild rätt. EPUB&nbsp;+&nbsp;PDF direkt, på 11 språk.", "hero_cta1": "Hämta boken — 13,99 $", "hero_cta2": "Jämför böckerna", "hero_note": "Nu i två band — <a href=\"#pricing\">ta båda, 600 recept, för 20 $ →</a>", "badge2": "Ladda ner direkt", "badge3": "Alla enheter", "badge4": "Tillgång för alltid", "ribbon": "300 recept", "trust1": "<b>600</b> recept · 2 band", "trust2": "<b>11</b> språk", "trust3": "Ett <b>foto</b> på varje rätt", "trust4": "<b>Keto-vänlig</b> · nettokolhydrater", "trust5": "Säker betalning via <b>Gumroad</b>", "value_eyebrow": "Varför den här boken", "value_h2": "Nyttig mat som du faktiskt vill laga.", "value_p": "De flesta “nyttiga” kokböcker tar slut efter en vecka av samma bowls. Det här är ett helt kök — från frukost till dessert, varje recept utan tillsatt socker och gluten, och alla fotograferade så att du vet exakt vad du lagar.", "card1_h3": "Noll socker, noll gluten", "card1_p": "Varje recept är tänkt utan tillsatt socker eller gluten från grunden — inte anpassat, inte “reducerat”. Sötman kommer från erytritol, stevia och munkfrukt.", "card2_h3": "Nettokolhydrater på varje sida", "card2_p": "Ett ungefärligt värde för nettokolhydrater per portion i varje recept, så att den som äter lågkolhydrat eller keto kan planera med en blick. Metriska enheter med omräkningstabell.", "card3_h3": "Ett foto på varje rätt", "card3_p": "Alla 300 recept är fotograferade, så att du lagar med trygghet i stället för att gissa. Rena, kompakta kort — ingredienser och tillvägagångssätt sida vid sida.", "gallery_eyebrow": "Inuti boken", "gallery_h2": "Riktiga rätter, riktig fotografering.", "cap1": "Frukost och snacks", "cap2": "Fisk och skaldjur", "cap3": "Fågel", "cap4": "Soppor och grytor", "cap5": "Grönsaker och tillbehör", "cap6": "Sockerfria desserter", "inside_eyebrow": "Vad som finns i boken", "inside_h2": "Ett helt år av måltider, ordnat per kapitel.", "in1_b": "Frukost och snacks", "in1_s": "Starter rika på protein och fiber", "in2_b": "Bröd och lågkolhydratbaser", "in2_s": "Basvaror av mandel, kokos och frön", "in3_b": "Pizzor och tortillas", "in3_s": "Tröstmat, utan vetet", "in4_b": "Ägg och omeletter", "in4_s": "Snabba, proteinrika hållpunkter", "in5_b": "Fågel", "in5_s": "Kyckling och kalkon, på hundra sätt", "in6_b": "Nöt, fläsk och lamm", "in6_s": "Mustiga, mättande huvudrätter", "in7_b": "Fisk och skaldjur", "in7_s": "Rika på omega-3 och snabba", "in8_b": "Grönsaker och tillbehör", "in8_s": "Färg och fiber på varje tallrik", "in9_b": "Soppor och grytor", "in9_s": "Ett-grytes, lätta att laga i större satser", "in10_b": "Desserter", "in10_s": "Söta, sockerfria, mättande", "in11_b": "Såser, dippar och grunder", "in11_s": "Byggstenarna", "deliv_eyebrow": "Så funkar det", "deliv_h2": "Från betalning till matlagning på två minuter.", "deliv_p": "Ingen app, inget konto att sköta, ingen frakt. Du köper, du laddar ner, boken är din.", "step1_h3": "Köp tryggt på Gumroad", "step1_p": "Kort eller PayPal. En betalning, 13,99 $ — ingen prenumeration.", "step2_h3": "Ladda ner direkt", "step2_p": "Du får både EPUB och den tryckfärdiga PDF:en i samma stund som du betalar.", "step3_h3": "Läs på alla enheter", "step3_p": "Telefon, surfplatta, läsplatta eller utskrivet hemma. Ditt för livet.", "pricing_eyebrow": "Välj ditt set", "pricing_h2": "Ett band, eller hela köket.", "pricing_p": "Två band, 600 recept, inget upprepat — alla sockerfria, glutenfria och fotograferade. Ta ett enskilt band, eller båda och spara.", "t1_h3": "Band 1", "t1_sub": "Originalet — 300 recept", "t1_f1": "300 sockerfria, glutenfria recept", "t1_f2": "Ett foto på varje rätt", "t1_f3": "Nettokolhydrater i varje recept", "t1_f4": "EPUB + PDF, direkt", "t1_cta": "Hämta Band 1", "tb_h3": "Båda banden", "tb_sub": "Det kompletta köket — 600 recept", "tb_save": "Spara 7,98 $", "tb_f1": "Allt i Band 1 och 2", "tb_f2": "600 recept, inget upprepat", "tb_f3": "Från frukost till dessert, från fermenterat till buljonger", "tb_f4": "Båda böckerna, EPUB + PDF", "tb_cta": "Ta båda — 20 $", "tb_badge": "Bästa köpet", "t2_h3": "Band 2", "t2_sub": "Helt nytt — 300 recept", "t2_f1": "300 helt nya recept", "t2_f2": "Fermenterat, bowls och grönsaksbaserade huvudrätter", "t2_f3": "Nettokolhydrater i varje recept", "t2_f4": "EPUB + PDF, direkt", "t2_cta": "Hämta Band 2", "pricing_note": "Alla alternativ finns på alla 11 språk — välj ditt nedan.", "lang_eyebrow": "Välj ditt språk", "lang_h2": "Samma recept, på kökets eget språk.", "lang_p": "Översatt för dem som lagar mat, inte maskinellt ord för ord — enheter, ingredienser och tillvägagångssätt läses naturligt på varje språk. Båda banden och paketet finns på alla språk.", "vol2_eyebrow": "Band 2 · Nu tillgängligt", "vol2_h2": "300 helt nya recept, inget upprepat.", "vol2_p": "Band 1 lade grunden; Band 2 går djupare — tarmhälsa, grönsaksbaserade tallrikar och långsam tillagning. Samma regel utan socker och gluten, samma foto på varje sida.", "v2_1b": "Frukostar", "v2_1s": "35 nya morgonrätter", "v2_2b": "Fermenterat och tarmhälsa", "v2_2s": "Surkål, pickles, fermenterade tillbehör", "v2_3b": "Spannmålsfria bowls", "v2_3s": "Förberedda i förväg och balanserade", "v2_4b": "Sallader", "v2_4s": "Fräscha och i huvudrättsstorlek", "v2_5b": "Grönsaksbaserade huvudrätter", "v2_5s": "Grönsaken i centrum", "v2_6b": "Fisk och skaldjur", "v2_6s": "Rika på omega-3", "v2_7b": "Fågel", "v2_7s": "Kyckling och kalkon, återuppfunna", "v2_8b": "Nöt, fläsk och lamm", "v2_8s": "Huvudrätter tillagade lågt och länge", "v2_9b": "Soppor och buljonger", "v2_9s": "Rika på kollagen, lätta att laga i satser", "v2_10b": "Snacks och desserter", "v2_10s": "Fettbomber och sockerfria sötsaker", "vol2_cta": "Hämta Band 2 — 13,99 $", "faq_eyebrow": "Bra att veta", "faq_h2": "Frågor, besvarade.", "q1_q": "Vad får jag egentligen?", "q1_a": "Två filer: en flödande EPUB för telefoner, surfplattor och läsplattor, och en formgiven PDF som ser fin ut på skärm eller i tryck. Båda laddas ner i samma stund som du köper.", "q2_q": "Vilka enheter fungerar den på?", "q2_a": "Alla. EPUB:en öppnas i Apple Books, Google Play Books, Kindle (via import), Kobo och de flesta läsare; PDF:en öppnas överallt. Ingen app eller konto krävs.", "q3_q": "Vad betyder “nettokolhydrater” här?", "q3_a": "Ett ungefärligt värde för nettokolhydrater per portion, angivet i varje recept, för läsare som planerar lågkolhydrat- eller keto-måltider. Värdena utgår från de exakta ingredienser och mängder som anges och ersätter inte en professionell näringsanalys.", "q4_q": "Är fotona riktig mat?", "q4_a": "Fotografierna skapades med hjälp av artificiell intelligens. Varje recept — ingredienser, mängder och tillvägagångssätt — är komplett och skrivet för att lagas.", "q5_q": "Kan jag få pengarna tillbaka?", "q5_a": "Köp och återbetalningar hanteras av Gumroad enligt deras köparpolicy. Är något fel med din fil, hör av dig via ditt Gumroad-kvitto så löses det.", "q6_q": "Är det här medicinska råd eller viktminskningsråd?", "q6_a": "Nej. Livslängdens kök är en kulinarisk guide med allmän, utbildande information från TTS Clinical Academy, ett utbildningsförlag — inte en vårdgivare. Den lovar inte att behandla, förebygga eller bota något. Har du en medicinsk åkomma eller en kostrestriktion, rådgör med din läkare eller en legitimerad dietist.", "final_eyebrow": "Börja i kväll", "final_h2": "En middag som är bra för dig, och god.", "final_p": "600 sockerfria, glutenfria recept över två band — fotograferade, portionerade och redo att lagas. En betalning, ditt för livet.", "final_cta1": "Ta båda banden — 20 $", "final_cta2": "Bara Band 1 — 13,99 $", "final_fine": "EPUB + PDF · nedladdning direkt · 11 språk", "footer_1": "Livslängdens kök — 300 sockerfria, glutenfria recept. Utgiven under TTS Clinical Academy-imprinten. © 2026 CAFMAGIL SA. Med ensamrätt.", "footer_2": "TTS Clinical Academy är ett utbildningsförlag, inte en vårdgivare. Den här boken är endast för allmän information och utbildning och är inte medicinsk rådgivning. Fotografierna skapades med hjälp av artificiell intelligens. Köp och nedladdningar hanteras av Gumroad."},
+ da:{"nav_cta": "Få bogen", "hero_eyebrow": "TTS Clinical Academy", "hero_h1": "Spis for et langt liv.<br><span class=\"em\">300 opskrifter</span>, nul sukker, nul gluten.", "hero_sub": "Rigtig mad, gjort enkel, til hver dag — med et billede af hver eneste ret. EPUB&nbsp;+&nbsp;PDF med det samme, på 11 sprog.", "hero_cta1": "Få bogen — 13,99 $", "hero_cta2": "Sammenlign bøgerne", "hero_note": "Nu i to bind — <a href=\"#pricing\">tag begge, 600 opskrifter, for 20 $ →</a>", "badge2": "Download med det samme", "badge3": "Enhver enhed", "badge4": "Livsvarig adgang", "ribbon": "300 opskrifter", "trust1": "<b>600</b> opskrifter · 2 bind", "trust2": "<b>11</b> sprog", "trust3": "Et <b>billede</b> af hver ret", "trust4": "<b>Keto-venlig</b> · netto kulhydrater", "trust5": "Sikker betaling via <b>Gumroad</b>", "value_eyebrow": "Hvorfor denne bog", "value_h2": "Sund mad, du faktisk har lyst til at lave.", "value_p": "De fleste “sunde” kogebøger løber tør efter en uge med de samme bowls. Det her er et helt køkken — fra morgenmad til dessert, hver opskrift uden tilsat sukker og gluten, og alle fotograferet, så du ved præcis, hvad du laver.", "card1_h3": "Nul sukker, nul gluten", "card1_p": "Hver opskrift er tænkt uden tilsat sukker eller gluten helt fra bunden — ikke tilpasset, ikke “reduceret”. Sødmen kommer fra erythritol, stevia og munkefrugt.", "card2_h3": "Netto kulhydrater på hver side", "card2_p": "Et omtrentligt tal for netto kulhydrater pr. portion i hver opskrift, så dem, der spiser lavkulhydrat og keto, kan planlægge med et blik. Metriske enheder med omregningstabel.", "card3_h3": "Et billede af hver ret", "card3_p": "Alle 300 opskrifter er fotograferet, så du laver mad med tryghed i stedet for at gætte. Rene, kompakte kort — ingredienser og fremgangsmåde side om side.", "gallery_eyebrow": "Inde i bogen", "gallery_h2": "Rigtige retter, rigtig fotografering.", "cap1": "Morgenmad og snacks", "cap2": "Fisk og skaldyr", "cap3": "Fjerkræ", "cap4": "Supper og sammenkogte retter", "cap5": "Grøntsager og tilbehør", "cap6": "Sukkerfrie desserter", "inside_eyebrow": "Hvad der er i bogen", "inside_h2": "Et helt år med måltider, ordnet efter kapitel.", "in1_b": "Morgenmad og snacks", "in1_s": "Starter med fokus på protein og fibre", "in2_b": "Brød og lavkulhydrat-baser", "in2_s": "Faste favoritter af mandel, kokos og frø", "in3_b": "Pizzaer og tortillas", "in3_s": "Hygge, uden hveden", "in4_b": "Æg og omeletter", "in4_s": "Hurtige, proteinrige holdepunkter", "in5_b": "Fjerkræ", "in5_s": "Kylling og kalkun, på hundrede måder", "in6_b": "Okse, svin og lam", "in6_s": "Solide, mættende hovedretter", "in7_b": "Fisk og skaldyr", "in7_s": "Rige på omega-3 og hurtige", "in8_b": "Grøntsager og tilbehør", "in8_s": "Farve og fibre på hver tallerken", "in9_b": "Supper og sammenkogte retter", "in9_s": "Ét-grydes, nemme at lave i store portioner", "in10_b": "Desserter", "in10_s": "Søde, sukkerfrie, mættende", "in11_b": "Saucer, dips og det grundlæggende", "in11_s": "Byggestenene", "deliv_eyebrow": "Sådan fungerer det", "deliv_h2": "Fra betaling til madlavning på to minutter.", "deliv_p": "Ingen app, ingen konto at styre, ingen forsendelse. Du køber, du downloader, bogen er din.", "step1_h3": "Køb trygt på Gumroad", "step1_p": "Kort eller PayPal. Én betaling, 13,99 $ — intet abonnement.", "step2_h3": "Download med det samme", "step2_p": "Du får både EPUB og den trykkeklare PDF i det øjeblik, du betaler.", "step3_h3": "Læs på enhver enhed", "step3_p": "Telefon, tablet, e-læser eller printet derhjemme. Din for livet.", "pricing_eyebrow": "Vælg dit sæt", "pricing_h2": "Ét bind, eller hele køkkenet.", "pricing_p": "To bind, 600 opskrifter, intet gentaget — alle sukkerfrie, glutenfrie og fotograferede. Tag et enkelt bind, eller begge og spar.", "t1_h3": "Bind 1", "t1_sub": "Originalen — 300 opskrifter", "t1_f1": "300 sukkerfrie, glutenfrie opskrifter", "t1_f2": "Et billede af hver ret", "t1_f3": "Netto kulhydrater i hver opskrift", "t1_f4": "EPUB + PDF, med det samme", "t1_cta": "Få Bind 1", "tb_h3": "Begge bind", "tb_sub": "Det komplette køkken — 600 opskrifter", "tb_save": "Spar 7,98 $", "tb_f1": "Alt i Bind 1 og 2", "tb_f2": "600 opskrifter, ingen gentaget", "tb_f3": "Fra morgenmad til dessert, fra fermentering til bouilloner", "tb_f4": "Begge bøger, EPUB + PDF", "tb_cta": "Tag begge — 20 $", "tb_badge": "Bedste køb", "t2_h3": "Bind 2", "t2_sub": "Helt nyt — 300 opskrifter", "t2_f1": "300 helt nye opskrifter", "t2_f2": "Fermentering, bowls og grøntsagsbaserede hovedretter", "t2_f3": "Netto kulhydrater i hver opskrift", "t2_f4": "EPUB + PDF, med det samme", "t2_cta": "Få Bind 2", "pricing_note": "Alle valg findes på alle 11 sprog — vælg dit nedenfor.", "lang_eyebrow": "Vælg dit sprog", "lang_h2": "De samme opskrifter, på køkkenets eget sprog.", "lang_p": "Oversat for dem, der laver mad, ikke maskinelt ord for ord — enheder, ingredienser og fremgangsmåde læses naturligt på hvert sprog. Begge bind og pakken fås på alle sprog.", "vol2_eyebrow": "Bind 2 · Nu tilgængelig", "vol2_h2": "300 helt nye opskrifter, ingen gentaget.", "vol2_p": "Bind 1 lagde fundamentet; Bind 2 går dybere — tarmsundhed, grøntsagsbaserede retter og langtidstilberedning. Samme regel uden sukker og gluten, samme billede på hver side.", "v2_1b": "Morgenmad", "v2_1s": "35 nye morgenretter", "v2_2b": "Fermentering og tarmsundhed", "v2_2s": "Surkål, pickles, fermenteret tilbehør", "v2_3b": "Kornfrie bowls", "v2_3s": "Klar på forhånd og i balance", "v2_4b": "Salater", "v2_4s": "Friske og i hovedretsstørrelse", "v2_5b": "Grøntsagsbaserede hovedretter", "v2_5s": "Grøntsagen i centrum", "v2_6b": "Fisk og skaldyr", "v2_6s": "Rige på omega-3", "v2_7b": "Fjerkræ", "v2_7s": "Kylling og kalkun, genopfundet", "v2_8b": "Okse, svin og lam", "v2_8s": "Hovedretter tilberedt lavt og længe", "v2_9b": "Supper og bouilloner", "v2_9s": "Rige på kollagen, nemme i store portioner", "v2_10b": "Snacks og desserter", "v2_10s": "Fedtbomber og sukkerfrie søde sager", "vol2_cta": "Få Bind 2 — 13,99 $", "faq_eyebrow": "Godt at vide", "faq_h2": "Spørgsmål, besvaret.", "q1_q": "Hvad får jeg egentlig?", "q1_a": "To filer: en flydende EPUB til telefoner, tablets og e-læsere, og en opsat PDF, der ser flot ud på skærm eller i tryk. Begge downloades i det øjeblik, du køber.", "q2_q": "Hvilke enheder virker den på?", "q2_a": "Alle. EPUB'en åbner i Apple Books, Google Play Books, Kindle (via import), Kobo og de fleste læsere; PDF'en åbner alle steder. Ingen app eller konto kræves.", "q3_q": "Hvad betyder “netto kulhydrater” her?", "q3_a": "Et omtrentligt tal for netto kulhydrater pr. portion, angivet i hver opskrift, til læsere, der planlægger lavkulhydrat- eller keto-måltider. Tallene forudsætter de nøjagtige ingredienser og mængder, der er angivet, og erstatter ikke en professionel ernæringsanalyse.", "q4_q": "Er billederne rigtig mad?", "q4_a": "Fotografierne blev skabt med hjælp fra kunstig intelligens. Hver opskrift — ingredienser, mængder og fremgangsmåde — er komplet og skrevet til at blive lavet.", "q5_q": "Kan jeg få pengene tilbage?", "q5_a": "Køb og refusioner håndteres af Gumroad efter deres købspolitik. Er der noget galt med din fil, så kontakt dem via din Gumroad-kvittering, så bliver det løst.", "q6_q": "Er det her medicinske råd eller slankeråd?", "q6_a": "Nej. Langlevelsens Køkken er en kulinarisk guide med generel, oplysende information fra TTS Clinical Academy, et uddannelsesforlag — ikke en sundhedsudbyder. Den lover ikke at behandle, forebygge eller helbrede noget. Har du en sygdom eller en kostrestriktion, så tal med din læge eller en autoriseret klinisk diætist.", "final_eyebrow": "Begynd i aften", "final_h2": "En aftensmad, der er god for dig, og som smager godt.", "final_p": "600 sukkerfrie, glutenfrie opskrifter fordelt på to bind — fotograferede, portionerede og klar til at lave. Én betaling, din for livet.", "final_cta1": "Tag begge bind — 20 $", "final_cta2": "Kun Bind 1 — 13,99 $", "final_fine": "EPUB + PDF · download med det samme · 11 sprog", "footer_1": "Langlevelsens Køkken — 300 sukkerfrie, glutenfrie opskrifter. Udgivet under TTS Clinical Academy-imprintet. © 2026 CAFMAGIL SA. Alle rettigheder forbeholdes.", "footer_2": "TTS Clinical Academy er et uddannelsesforlag, ikke en sundhedsudbyder. Denne bog er kun til generel information og oplysning og er ikke medicinsk rådgivning. Fotografierne blev skabt med hjælp fra kunstig intelligens. Køb og downloads håndteres af Gumroad."}
+};
+
+(function(){
+  /* build language menu */
+  var menu=document.getElementById('langmenu');
+  LANGS.forEach(function(L){
+    var b=document.createElement('button');
+    b.type='button'; b.dataset.lang=L[0];
+    b.innerHTML='<span class="f">'+L[1]+'</span>'+L[2];
+    b.addEventListener('click',function(){ setLang(L[0]); var dp=document.getElementById('langpick'); if(dp) dp.open=false; });
+    menu.appendChild(b);
+  });
+
+  function applyLang(code){
+    var t={}; var base=I18N.en, cur=I18N[code]||{};
+    for(var k in base) t[k]=base[k];
+    for(var k2 in cur) t[k2]=cur[k2];
+    document.querySelectorAll('[data-i18n]').forEach(function(el){ var k=el.getAttribute('data-i18n'); if(t[k]!=null) el.textContent=t[k]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){ var k=el.getAttribute('data-i18n-html'); if(t[k]!=null) el.innerHTML=t[k]; });
+    document.querySelectorAll('[data-buy="vol1"]').forEach(function(a){ a.href=BUY[code]||BUY.en; });
+    document.querySelectorAll('[data-buy="vol2"]').forEach(function(a){ a.href=BUY2[code]||STORE; });
+    document.querySelectorAll('[data-buy="bundle"]').forEach(function(a){ a.href=BUNDLE[code]||STORE; });
+    var feat=document.querySelector('.tier.feat'); if(feat&&t.tb_badge) feat.setAttribute('data-badge',t.tb_badge);
+    document.documentElement.lang=code;
+    var L=LANGS.filter(function(x){return x[0]===code;})[0]||LANGS[0];
+    document.querySelector('.cur-flag').textContent=L[1];
+    document.querySelector('.cur-name').textContent=L[2];
+    document.querySelectorAll('#langmenu button').forEach(function(b){ b.setAttribute('aria-current', b.dataset.lang===code?'true':'false'); });
+  }
+  function known(c){ return LANGS.some(function(x){return x[0]===c;}); }
+  function setLang(code){
+    if(!known(code)) return;
+    applyLang(code);
+    try{localStorage.setItem('tlk_lang',code)}catch(e){}
+    try{history.replaceState(null,'','#'+code)}catch(e){}
+  }
+  window.__setLang=setLang;
+
+  /* resolve initial language: hash → saved → browser → en */
+  var initial='en';
+  var h=(location.hash||'').replace('#','');
+  if(known(h)) initial=h;
+  else { try{var s=localStorage.getItem('tlk_lang'); if(s&&known(s)) initial=s; else {var n=(navigator.language||'en').slice(0,2).toLowerCase(); if(known(n)) initial=n;}}catch(e){} }
+  applyLang(initial);
+  try{localStorage.setItem('tlk_lang',initial)}catch(e){}
+
+  window.addEventListener('hashchange',function(){ var c=(location.hash||'').replace('#',''); if(known(c)) applyLang(c); });
+
+  /* gallery rail */
+  var rail=document.getElementById('rail');
+  if(rail){
+    document.querySelectorAll('.rail-nav button').forEach(function(b){
+      b.addEventListener('click',function(){
+        var step=rail.querySelector('.shot'); var w=step?step.getBoundingClientRect().width+16:260;
+        rail.scrollBy({left:w*parseInt(b.dataset.dir,10),behavior:'smooth'});
+      });
+    });
+    rail.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){rail.scrollBy({left:260,behavior:'smooth'})}
+      if(e.key==='ArrowLeft'){rail.scrollBy({left:-260,behavior:'smooth'})}
+    });
+    rail.tabIndex=0;
+  }
+})();
+</script>
